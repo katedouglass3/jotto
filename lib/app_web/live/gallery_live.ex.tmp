@@ -1,0 +1,55 @@
+defmodule AppWeb.GalleryLive do
+  use AppWeb, :live_view
+
+  def mount(_params, _session, socket) do
+    {:ok, assign(socket, selected_image: to_string(~p"/images/gallery/puppies_beach_puzzle.jpg"), animation_class: "fade-in")}
+  end
+
+  def handle_event("select-image", %{"id" => id}, socket) do
+    selected_image =
+      case id do
+        "1" -> to_string(~p"/images/gallery/eagles_puzzle.jpg")
+        "2" -> to_string(~p"/images/gallery/acid_trip_puzzle.jpg")
+        "3" -> to_string(~p"/images/gallery/scenic_overlook_puzzle.jpg")
+        "4" -> to_string(~p"/images/gallery/puppies_beach_puzzle.jpg")
+        "5" -> to_string(~p"/images/gallery/camp_puzzle.jpg")
+        _ -> socket.assigns.selected_image
+      end
+
+    {:noreply,
+     socket
+     |> assign(:animation_class, "fly-out")
+     |> push_event("new-image", %{src: selected_image})}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <div class="justify-center grid gap-4 text-center">
+      <div class="relative w-full flex justify-center">
+        <img
+          id="gallery-image"
+          class={"h-auto max-w-full rounded-lg transition-transform duration-500 #{@animation_class}"}
+          src={@selected_image}
+          alt=""
+          phx-hook="ImageTransition"
+        />
+      </div>
+      <div class="grid grid-cols-5 gap-4">
+        <%= for {id, src} <- [
+          {1, to_string(~p"/images/gallery/eagles_puzzle_thumbnail.jpg")},
+          {2, to_string(~p"/images/gallery/acid_trip_puzzle_thumbnail.jpg")},
+          {3, to_string(~p"/images/gallery/scenic_overlook_puzzle_thumbnail.jpg")},
+          {4, to_string(~p"/images/gallery/puppies_beach_puzzle_thumbnail.jpg")},
+          {5, to_string(~p"/images/gallery/camp_puzzle_thumbnail.jpg")}
+        ] do %>
+          <div>
+            <button type="button" phx-click="select-image" phx-value-id={id} class="img-hover">
+              <img class="h-auto max-w-full rounded-lg" src={src} alt="" />
+            </button>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    """
+  end
+end

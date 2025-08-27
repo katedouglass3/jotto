@@ -1,0 +1,185 @@
+defmodule AppWeb.MinesweeperLive do
+  use AppWeb, :live_view
+
+  alias App.ETS
+  alias App.Minesweeper
+
+  def render(assigns) do
+    ~H"""
+    <h1 class="text-center text-5xl font-bold text-gray-800 dark:text-gray-400 my-6">Minesweeper</h1>
+    <div class="flex justify-center mt-8">
+      <div class="inline-block border-4 border-sky-400 rounded-md p-4 bg-sky-400">
+        <!-- Top Bar: Reset button and mine counter -->
+        <div class="flex justify-between items-center mb-4 mx-5">
+          <button
+            phx-click="reset"
+            class="px-2 py-1 bg-gray-200 hover:bg-gray-300 text-sm font-medium border border-gray-300 rounded"
+          >
+            <svg
+              class="w-6 h-6 text-gray-800"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.651 7.65a7.131 7.131 0 0 0-12.68 3.15M18.001 4v4h-4m-7.652 8.35a7.13 7.13 0 0 0 12.68-3.15M6 20v-4h4"
+              />
+            </svg>
+          </button>
+          <div class="text-2xl font-bold text-gray-700 bg-gray-200 border-4 border-gray-300 px-2 py-1 rounded">
+            {@remaining_mines}
+          </div>
+        </div>
+
+    <!-- Minesweeper Board -->
+        <div class="grid grid-cols-9 gap-0">
+          <%= for {open, idx} <- Enum.with_index(@game.open_map) do %>
+            <%= if open do %>
+              <div class="w-10 h-10 bg-gray-100 text-center flex items-center justify-center border border-gray-300">
+                <%= if Enum.at(@game.mine_map, idx) do %>
+                  <!-- Mine SVG -->
+                  <.icon name="mine" class="w-6 h-6 text-red-600" />
+                <% else %>
+                  <!-- Adjacent mine count -->
+                  <span class="text-lg font-bold text-gray-800">
+                    {Minesweeper.adjacent_count(@game, idx)}
+                  </span>
+                <% end %>
+              </div>
+            <% else %>
+              <div class="w-10 h-10 border border-green-900">
+                <%= if Enum.at(@game.flag_map, idx) do %>
+                  <!-- Flag SVG -->
+                  <div
+                    phx-click="flag"
+                    id={"flag-#{idx}"}
+                    phx-value-index={idx}
+                    class="w-full h-full bg-sky-200 hover:bg-sky-300 flex items-center justify-center"
+                    phx-hook="MinesweeperClickHandler"
+                  >
+                    <.icon name="flag" />
+                  </div>
+                <% else %>
+                  <!-- Unopened cell button -->
+                  <button
+                    phx-click="handle_click"
+                    id={"cell-#{idx}"}
+                    phx-value-index={idx}
+                    class="w-full h-full bg-sky-200 hover:bg-sky-300"
+                    phx-hook="MinesweeperClickHandler"
+                  >
+                  </button>
+                <% end %>
+              </div>
+            <% end %>
+          <% end %>
+          <%= if @game.game_status == "won" do %>
+            <div class="firework" id="firework1">
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+            </div>
+            <div class="firework" id="firework2">
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+            </div>
+            <div class="firework" id="firework3">
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+              <div class="explosion"></div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    """
+  end
+
+  def mount(_params, _session, socket) do
+    socket = assign_new(socket, :locale, fn -> "en" end)
+    {:ok, socket}
+
+    game = ETS.create_minesweeper_game()
+
+    {:ok,
+     assign(socket,
+       game: game,
+       game_id: game.id,
+       remaining_mines: Minesweeper.remaining_mines(game)
+     )}
+  end
+
+  def handle_event("open", %{"index" => index}, socket) do
+    game = ETS.get_game(:minesweeper, socket.assigns.game_id)
+    index = String.to_integer(index)
+
+    # Do nothing if the cell is flagged
+    if Enum.at(game.flag_map, index) do
+      {:noreply, socket}
+    else
+      updated = Minesweeper.open_cell(game, index)
+      ETS.set_state(socket.assigns.game_id, updated)
+
+      {:noreply,
+       assign(socket, game: updated, remaining_mines: Minesweeper.remaining_mines(updated))}
+    end
+  end
+
+  def handle_event("flag", %{"index" => index}, socket) do
+    game = ETS.get_game(:minesweeper, socket.assigns.game_id)
+    index = String.to_integer(index)
+
+    updated =
+      if Enum.at(game.flag_map, index) do
+        Minesweeper.unflag_cell(game, index)
+      else
+        Minesweeper.flag_cell(game, index)
+      end
+
+    ETS.set_state(socket.assigns.game_id, updated)
+
+    {:noreply,
+     assign(socket, game: updated, remaining_mines: Minesweeper.remaining_mines(updated))}
+  end
+
+  def handle_event("reset", _params, socket) do
+    game = ETS.create_minesweeper_game()
+    ETS.set_state(socket.assigns.game_id, game)
+    {:noreply, assign(socket, game: game, remaining_mines: Minesweeper.remaining_mines(game))}
+  end
+end

@@ -1,0 +1,50 @@
+defmodule AppWeb.Components.Live.RateComponent do
+  use AppWeb, :live_component
+
+  def render(assigns) do
+    ~H"""
+    <div class="justify-center">
+    <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100 text-center">{gettext("Who is more attractive?")}</h2>
+      <div class="flex flex-row items-center justify-center">
+        <%= for image <- @selected_images do %>
+          <div class="text-center">
+            <img
+              src={image}
+              class="brightness-50 hover:brightness-110 transition duration-300 mx-auto rounded-sm max-w-64"
+              phx-click="vote"
+              phx-value-image={image}
+              phx-target={@myself}
+            />
+          </div>
+        <% end %>
+      </div>
+    </div>
+    """
+  end
+
+  def update(assigns, socket) do
+    socket = assign(socket, assigns)
+
+    # Always select two random images when component updates
+    selected_images = get_random_images(assigns.images, 2)
+    socket = assign(socket, :selected_images, selected_images)
+
+    {:ok, socket}
+  end
+
+  def handle_event("vote", %{"image" => image}, socket) do
+    send_update(AppWeb.Components.Live.PollComponent,
+      id: "poll-component",
+      image_voted: image
+    )
+
+    selected_images = get_random_images(socket.assigns.images, 2)
+    {:noreply, assign(socket, selected_images: selected_images)}
+  end
+
+
+  defp get_random_images(images, count) do
+    # Choose random images from the full list
+    Enum.take_random(images, count)
+  end
+end

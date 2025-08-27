@@ -1,0 +1,33 @@
+defmodule AppWeb.PlanetsController do
+  use AppWeb, :controller
+
+  alias App.Planets
+
+  def planets(conn, %{"slug" => slug}) do
+    IO.inspect(slug)
+
+    # Try converting slug to an integer safely
+    slug_int =
+      case Integer.parse(slug) do
+        {num, _} -> num
+        # Keep as a string if it's not a number
+        :error -> slug
+      end
+
+    cond do
+      slug == "random" ->
+        render(conn, :show, planets: Enum.random(Planets.list_planets()))
+
+      Enum.find(Planets.list_planets(), &(&1.id == slug_int)) != nil ->
+        render(conn, :show, planets: Planets.get_planet(slug_int))
+
+      # Acts like `else` (always matches if no other condition does)
+      true ->
+        render(conn, :error, layout: false)
+    end
+  end
+
+  def planets(conn, %{} = params) when map_size(params) == 0 do
+    render(conn, :list, planets: Planets.list_planets())
+  end
+end

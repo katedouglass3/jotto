@@ -1,0 +1,38 @@
+defmodule AppWeb.FacemashLive do
+  use AppWeb, :live_view
+
+  alias AppWeb.Components.Live.{RateComponent, PollComponent}
+  alias App.{Notification, Notification.Message}
+
+  def render(assigns) do
+    ~H"""
+    <.live_component module={RateComponent} id="rate-component" images={@images} />
+    <.live_component module={PollComponent} id="poll-component" images={@images} />
+    """
+  end
+
+  def mount(_params, _session, socket) do
+    # choose 1..8 for female pictures and 9..18 for male pictures
+    images = Enum.map(9..18, &AppWeb.Endpoint.static_path("/images/facemash/#{&1}.jpg"))
+
+    socket =
+      socket
+      |> assign(:message_changeset, Notification.change_message(%Message{}))
+      |> assign(:images, images)
+
+    {:ok, socket}
+  end
+
+  # All other events will be redirected and resolved by the LiveHelper
+  def handle_event(event, params, socket) do
+    AppWeb.LiveHelper.handle_event(event, params, socket)
+  end
+
+  # ... all your other handle_info functions go here
+
+  # All other info handlers will be redirected and resolved by the LiveHelper
+  def handle_info(message, socket) do
+    AppWeb.LiveHelper.handle_info(message, socket)
+  end
+
+end

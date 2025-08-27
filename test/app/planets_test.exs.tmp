@@ -1,0 +1,151 @@
+defmodule App.PlanetsTest do
+  use App.DataCase
+
+  alias App.{Repo, Planets}
+  alias App.Planets.Planet
+
+  # describe "list_planets" do
+  #   setup do
+  #     Repo.insert!(%Planet{id: 1, name: "B", distance: 1.0, orbital_period: 1.0})
+  #     Repo.insert!(%Planet{id: 2, name: "A", distance: 1.0, orbital_period: 1.0})
+  #     %{}
+  #   end
+
+  #   test "/0 returns all planets" do
+  #     assert [%Planet{id: id1}, %Planet{id: id2}] = Planets.list_planets()
+  #     assert id1 == 1
+  #     assert id2 == 2
+  #   end
+
+  #   test "/1 lists planets sorted alphabetically" do
+  #     assert [%Planet{name: "A"}, %Planet{name: "B"}] = Planets.list_planets(:sorted_by_name)
+  #   end
+
+  #   test "/1 lists planets sorted by name in descending order" do
+  #     assert [%Planet{name: "B"}, %Planet{name: "A"}] = Planets.list_planets(:sorted_by_name_desc)
+  #   end
+
+  #   test "/1 lists planets sorted by distance" do
+  #     Repo.insert!(%Planet{id: 3, name: "C", distance: 0.5, orbital_period: 1.0})
+  #     assert [%Planet{distance: 0.5}, %Planet{distance: 1.0}, %Planet{distance: 1.0}] = Planets.list_planets(:sorted_by_distance)
+  #   end
+
+  #   test "/1 lists planets sorted by distance in descending order" do
+  #     Repo.insert!(%Planet{id: 3, name: "C", distance: 0.5, orbital_period: 1.0})
+  #     assert [%Planet{distance: 1.0}, %Planet{distance: 1.0}, %Planet{distance: 0.5}] = Planets.list_planets(:sorted_by_distance_desc)
+  #   end
+
+  #   test "/1 lists planets sorted by orbital period" do
+  #     Repo.insert!(%Planet{id: 3, name: "C", distance: 1.0, orbital_period: 0.5})
+  #     assert [%Planet{orbital_period: 0.5}, %Planet{orbital_period: 1.0}, %Planet{orbital_period: 1.0}] = Planets.list_planets(:sorted_by_orbital_period)
+  #   end
+
+  #   test "/1 lists planets sorted by orbital period in descending order" do
+  #     Repo.insert!(%Planet{id: 3, name: "C", distance: 1.0, orbital_period: 0.5})
+  #     assert [%Planet{orbital_period: 1.0}, %Planet{orbital_period: 1.0}, %Planet{orbital_period: 0.5}] = Planets.list_planets(:sorted_by_orbital_period_desc)
+  #   end
+
+  # end
+
+  # test "search_planets/1 returns planets matching the query" do
+  #   Repo.insert!(%Planet{id: 1, name: "Earth", distance: 1.0, orbital_period: 1.0})
+  #   Repo.insert!(%Planet{id: 2, name: "Mars", distance: 1.0, orbital_period: 1.0})
+  #   Repo.insert!(%Planet{id: 3, name: "Jupiter", distance: 1.0, orbital_period: 1.0})
+
+  #   assert [%Planet{name: "Earth"}] = Planets.search_planets("Earth")
+  #   assert [%Planet{name: "Mars"}] = Planets.search_planets("Mars")
+  #   assert [%Planet{name: "Jupiter"}] = Planets.search_planets("Jupiter")
+  #   assert [] = Planets.search_planets("Venus")
+  # end
+
+  # test "create_planet/1 creates a planet with valid inputs" do
+  #   assert [] = Planets.list_planets()
+  #   Planets.create_planet(%{name: "A", distance: 1.0, orbital_period: 1.0})
+  #   assert [%Planet{name: "A"}] = Planets.list_planets()
+  # end
+
+  # test "create_planet/1 does not create a planet with invalid inputs" do
+  #   assert [] = Planets.list_planets()
+
+  #   assert {:error,
+  #           %Ecto.Changeset{
+  #             valid?: false,
+  #             errors: errors
+  #           }} = Planets.create_planet(%{distance: -1.0, orbital_period: 0})
+
+  #   assert [] = Planets.list_planets()
+
+  #   assert {:name, {"can't be blank", _}} = List.keyfind(errors, :name, 0)
+  #   assert {:distance, {"must be greater than %{number}", _}} = List.keyfind(errors, :distance, 0)
+
+  #   assert {:orbital_period, {"must be greater than %{number}", _}} =
+  #           List.keyfind(errors, :orbital_period, 0)
+  # end
+
+  # test "delete/1 deletes a planet struct" do
+  #   planet = Repo.insert!(%Planet{id: 1, name: "B", distance: 1.0, orbital_period: 1.0})
+
+  #   [planet] = Planets.list_planets()
+
+  #   {:ok, planet} = Planets.delete_planet(planet)
+  #   [] = Planets.list_planets()
+  # end
+
+  # # TODO uncomment and complete the following tests
+
+  # test "get/1 gets a planet by id" do
+  #   Repo.insert!(%Planet{id: 1, name: "B", distance: 1.0, orbital_period: 1.0})
+  #   Repo.insert!(%Planet{id: 2, name: "A", distance: 1.0, orbital_period: 1.0})
+
+  #   planet = Planets.get_planet(1)
+
+  #   assert planet.name == "B"
+
+  #   planet = Planets.get_planet(2)
+
+  #   assert planet.name == "A"
+
+  # end
+
+  # test "get/1 returns nil if no planet with the given id exists" do
+  #   assert Planets.get_planet(999) == nil
+  # end
+
+  # test "get_random_planet/1 gets a planet randomly" do
+  #   Repo.insert!(%Planet{id: 1, name: "A", distance: 1.0, orbital_period: 1.0})
+  #   Repo.insert!(%Planet{id: 2, name: "B", distance: 1.0, orbital_period: 1.0})
+  #   Repo.insert!(%Planet{id: 3, name: "C", distance: 1.0, orbital_period: 1.0})
+
+  #   assert %Planet{} = Planets.get_random_planet()
+
+  #   planet1 = Planets.get_random_planet()
+  #   planet2 = Planets.get_random_planet()
+
+  #   assert planet1 != planet2
+  # end
+
+  # test "get_random_planet/1 with no planets returns nil" do
+  #   assert Planets.get_random_planet() == nil
+  # end
+
+  # test "update_planet/2 updates a planet struct with valid attrs" do
+  #   planet = Repo.insert!(%Planet{id: 1, name: "B", distance: 1.0, orbital_period: 1.0})
+
+  #   {:ok, updated_planet} = Planets.update_planet(planet, %{name: "Updated B"})
+
+  #   assert updated_planet.name == "Updated B"
+  # end
+
+  # test "update_planet/2 doesn't update a planet struct with invalid attrs" do
+  #   planet = Repo.insert!(%Planet{id: 1, name: "B", distance: 1.0, orbital_period: 1.0})
+
+  #   {:error, _changeset} = Planets.update_planet(planet, %{distance: -1.0})
+
+  #   assert Repo.get(Planet, planet.id).distance == 1.0
+
+  #   {:error, _changeset} = Planets.update_planet(planet, %{orbital_period: -1.0})
+
+  #   assert Repo.get(Planet, planet.id).orbital_period == 1.0
+  # end
+
+end

@@ -1,0 +1,73 @@
+defmodule AppWeb.AnimationsLive do
+  use AppWeb, :live_view
+
+  def render(assigns) do
+    ~H"""
+    <div class="animation-container flex flex-col items-center">
+    <span class="loader m-4"></span>
+      <div class="loop-wrapper">
+        <div class="mountain"></div>
+        <div class="hill"></div>
+        <div class="tree"></div>
+        <div class="tree"></div>
+        <div class="tree"></div>
+        <div class="rock"></div>
+        <div class="truck"></div>
+        <div class="wheels"></div>
+      </div>
+      <.link href="https://prismic.io/blog/css-animation-examples#24-speedy-truck" class="font-medium text-blue-600 dark:text-blue-500 hover:underline"> Source Code for the Truck Animation </.link>
+      <.paragraph>This is an animation of a truck that drives through hills, mountains, trees, and bumps over a rock infinitely. It uses CSS and HTML that was taken from the above link. </.paragraph>
+
+      <section>
+        <.header class="mt-8 text-center">Glide To Reveal Secret Code</.header>
+        <ul class="code">
+          <li tabindex="0" class="digit">
+            <span>0</span>
+          </li>
+          <li tabindex="0" class="digit">
+            <span>3</span>
+          </li>
+          <li tabindex="0" class="digit">
+            <span>4</span>
+          </li>
+          <li tabindex="0" class="digit">
+            <span>8</span>
+          </li>
+          <li tabindex="0" class="digit">
+            <span>7</span>
+          </li>
+          <li tabindex="0" class="digit">
+            <span>2</span>
+          </li>
+        </ul>
+      </section>
+      <.link href="https://prismic.io/blog/css-animation-examples#8-glide-to-reveal" class="font-medium text-blue-600 dark:text-blue-500 hover:underline"> Source Code for the Glide To Reveal Secret Code Animation </.link>
+      <.paragraph>This is an animation that allows you to glide over the component to reveal the secret code. It uses CSS and HTML that was taken from the above link. </.paragraph>
+
+      <div class="pendulum">
+        <div class="pendulum_box">
+          <div class="ball first"></div>
+          <div class="ball"></div>
+          <div class="ball"></div>
+          <div class="ball"></div>
+          <div class="ball last"></div>
+        </div>
+      </div>
+      <.link href="https://prismic.io/blog/css-animation-examples#21-newtons-cradle" class="mt-4 font-medium text-blue-600 dark:text-blue-500 hover:underline"> Source Code for the Newton's Cradle Animation </.link>
+      <.paragraph>This is an animation of Newton's Cradle that swings infinitely. It uses CSS and HTML that was taken from the above link. </.paragraph>
+
+      <div class="bar-container">
+        <div class="bar1"></div>
+        <div class="bar2"></div>
+        <div class="bar3"></div>
+        <div class="bar4"></div>
+        <div class="bar5"></div>
+        <div class="bar6"></div>
+        <div class="bar7"></div>
+        <div class="bar8"></div>
+      </div>
+
+    </div>
+    """
+  end
+end

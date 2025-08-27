@@ -1,0 +1,35 @@
+defmodule AppWeb.PageController do
+  use AppWeb, :controller
+
+  @courses [
+    %{course_name: "CSCI 379", slug: "spring-2025"},
+    %{course_name: "ENGR 453", slug: "spring-2025"},
+    %{course_name: "MIDE 201", slug: "spring-2025"},
+    %{course_name: "CSCI 320", slug: "fall-2024"},
+    %{course_name: "ENGR 452", slug: "fall-2024"},
+    %{course_name: "ECON 202", slug: "fall-2024"},
+    %{course_name: "MATH 245", slug: "fall-2024"}
+  ]
+
+  def home(conn, _params) do
+    # The home page is often custom made,
+    # so skip the default app layout.
+    render(conn, :home)
+  end
+
+  def bio(conn, _params) do
+    # The home page is often custom made,
+    # so skip the default app layout.
+    render(conn, :bio, layout: false)
+  end
+
+  def courses(conn, %{"slug" => slug}) when slug == "spring-2025" or slug == "fall-2024" do
+    IO.inspect(slug)
+    slug_courses = Enum.filter(@courses, fn course -> course[:slug] == slug end)
+    render(conn, :courses, courses: slug_courses)
+  end
+
+  def courses(conn, %{} = params) when map_size(params) == 0 do
+    render(conn, courses: @courses)
+  end
+end

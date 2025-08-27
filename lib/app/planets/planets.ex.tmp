@@ -1,0 +1,24 @@
+defmodule App.Planets.Planet do
+  use Ecto.Schema
+
+  import Ecto.Changeset
+
+  @primary_key {:id, :integer, autogenerate: false}
+
+  embedded_schema do
+    field :name, :string
+    field :mass, :float
+    field :moons, :integer
+    field :mean_temperature, :integer
+  end
+
+  @required ~w(id name mass moons mean_temperature)a
+  def build(params \\ %{}) do
+    %__MODULE__{}
+    |> cast(params, @required)
+    |> validate_required(@required)
+    |> validate_number(:mass, greater_than: 0)
+    |> validate_number(:moons, greater_than_or_equal_to: 0)
+    |> apply_action!(:insert)
+  end
+end

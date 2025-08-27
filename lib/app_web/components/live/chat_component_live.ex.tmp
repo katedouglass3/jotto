@@ -1,0 +1,619 @@
+# defmodule AppWeb.Components.Live.Chat do
+#   use AppWeb, :live_component
+
+#   @impl true
+#   def render(assigns) do
+#     ~H"""
+#     <div>
+#       <ul id="messages" phx-update="stream" class="space-y-4 pb-20" phx-hook="AutoScroll">
+#         <li
+#           :for={{dom_id, message} <- @streams.messages}
+#           id={dom_id}
+#           phx-mounted={JS.push_focus(to: "#chat_message")}
+#         >
+#           <div class="flex items-start gap-2.5">
+#             <div class="flex flex-col gap-1 w-full max-w-[320px]">
+#               <%= if message.type == :message do %>
+#                 <div class="flex items-center space-x-2 rtl:space-x-reverse">
+#                   <span class="text-sm font-semibold text-gray-900 dark:text-white">
+#                     {message.username}
+#                   </span>
+#                 </div>
+#                 <div class="flex flex-col leading-1.5 p-4 border-gray-200 bg-gray-100 rounded-e-xl rounded-es-xl dark:bg-gray-700">
+#                   <p class="text-sm font-normal text-gray-900 dark:text-white">
+#                     {message.message}
+#                   </p>
+#                 </div>
+#               <% end %>
+#             </div>
+#           </div>
+#         </li>
+#       </ul>
+#       <div class="bg-gray-100 h-auto justify-center dark:bg-gray-800 flex">
+#         <form
+#           :if={@username}
+#           class="p-6 sm:flex gap-4 w-full items-end"
+#           phx-change="change-message"
+#           phx-submit="send-message"
+#           phx-target={@myself}
+#         >
+#           <.input field={@form[:message]} placeholder="Type Message" wrapper_class="sm:flex-1" />
+#           <div>
+#             <.button type="submit" class="w-full">Send</.button>
+#           </div>
+#         </form>
+#       </div>
+#     </div>
+#     """
+#   end
+
+#   @impl true
+#   def update(assigns, socket) do
+#     topic = assigns.topic || "chat" # Use passed topic or default
+
+#     IO.inspect(topic, label: "Chat Update Topic")
+
+#     if connected?(socket) do
+#       IO.inspect(connected?(socket), label: "Socket Connected?")
+#       Phoenix.PubSub.subscribe(App.PubSub, topic)
+#       IO.inspect("Chat Component Subscribed", level: :debug)
+#     end
+
+#     {:ok,
+#      socket
+#      |> assign(assigns)
+#      |> assign(:form, to_form(change_message(%{}), as: :chat))
+#      |> stream(:messages, [])}
+#   end
+
+#   @impl true
+#   def handle_event("change-message", %{"chat" => params}, socket) do
+#     changeset = params |> change_message() |> Map.put(:action, :validate)
+#     {:noreply, assign(socket, :form, to_form(changeset, as: :chat))}
+#   end
+
+#   def handle_event(
+#         "send-message",
+#         %{"chat" => params},
+#         %{assigns: %{username: username, topic: topic}} = socket
+#       )
+#       when not is_nil(username) do
+#     changeset = change_message(params)
+
+#     if changeset.valid? do
+#       message = %{
+#         id: Ecto.UUID.generate(),
+#         username: username,
+#         message: Ecto.Changeset.get_change(changeset, :message),
+#         type: :message
+#       }
+
+#       Phoenix.PubSub.broadcast(App.PubSub, topic, message) # Use the topic
+#       {:noreply, assign(socket, :form, to_form(change_message(%{}), as: :chat))}
+#     else
+#       {:noreply, assign(socket, :form, to_form(changeset, as: :chat))}
+#     end
+#   end
+
+#   @impl true
+#   def handle_info(%{message: _} = message, %{assigns: %{topic: topic}} = socket) do
+#     IO.inspect(topic, label: "Current Topic")
+#     if message.topic == topic do
+#       IO.inspect(message, label: "Received Message")
+#       {:noreply, stream_insert(socket, :messages, message)}
+#     else
+#       {:noreply, socket}
+#     end
+#   end
+
+#   defp change_message(params) do
+#     {%{}, %{message: :string}}
+#     |> Ecto.Changeset.cast(params, [:message])
+#     |> Ecto.Changeset.validate_required(:message)
+#     |> Ecto.Changeset.validate_length(:message, max: 255)
+#   end
+# end
+
+# defmodule AppWeb.Components.Live.Chat do
+#   use AppWeb, :live_component
+
+#   @impl true
+#   @impl true
+
+#   def render(assigns) do
+#     ~H"""
+#     <div>
+#       <ul
+#         id="messages"
+#         phx-update="stream"
+#         class="space-y-4 pb-20"
+#         phx-target={@myself}
+#         phx-hook="AutoScroll"
+#       >
+#         <li
+#           :for={{dom_id, message} <- @streams.messages}
+#           id={dom_id}
+#           phx-mounted={JS.push_focus(to: "#chat_message")}
+#         >
+#           <div class={"flex items-start gap-2.5 " <> if @username == message.username, do: "justify-end", else: "justify-start"}>
+#             <div class={"flex flex-col gap-1 w-full max-w-[320px] " <> if @username == message.username, do: "items-end", else: "items-start"}>
+#               <%= if message.type == :message do %>
+#                 <div class="flex items-center space-x-2 rtl:space-x-reverse">
+#                   <span class="text-sm font-semibold text-gray-900 dark:text-white">
+#                     {message.username}
+#                   </span>
+#                 </div>
+#                 <div class={
+#                   "flex flex-col leading-1.5 p-4 border rounded-xl " <>
+#                   if @username == message.username do
+#                     "bg-blue-500 text-white"
+#                   else
+#                     "bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-white"
+#                   end
+#                 }>
+#                   <p class="text-sm font-normal">
+#                     {message.message}
+#                   </p>
+#                 </div>
+#               <% end %>
+#             </div>
+#           </div>
+#         </li>
+#       </ul>
+
+#       <div class="fixed bottom-0 bg-gray-100 h-auto justify-center dark:bg-gray-800">
+#         <form
+#           :if={@username}
+#           class="p-6 sm:flex gap-4 items-end"
+#           phx-change="change-message"
+#           phx-submit="send-message"
+#           phx-target={@myself}
+#         >
+#           <.input field={@form[:message]} placeholder="Type Message" wrapper_class="sm:flex-1" />
+#           <div>
+#             <.button type="submit" class="w-full">Send</.button>
+#           </div>
+#         </form>
+#       </div>
+#     </div>
+#     """
+#   end
+
+#   @impl true
+#   def update(assigns, socket) do
+#     # Use passed topic or default
+#     topic = assigns.topic || "chat"
+
+#     IO.inspect(topic, label: "Chat Update Topic")
+
+#     # Ensure subscription
+#     if connected?(socket) do
+#       IO.inspect("Chat Component Subscribed", label: "DEBUG")
+#       Phoenix.PubSub.subscribe(App.PubSub, topic)
+#     end
+
+#     {:ok,
+#      socket
+#      |> assign(assigns)
+#      |> assign(:form, to_form(change_message(%{}), as: :chat))
+#      |> stream(:messages, [])}
+#   end
+
+#   @impl true
+#   def handle_event("change-message", %{"chat" => params}, socket) do
+#     changeset = params |> change_message() |> Map.put(:action, :validate)
+#     {:noreply, assign(socket, :form, to_form(changeset, as: :chat))}
+#   end
+
+#   def handle_event(
+#         "send-message",
+#         %{"chat" => params},
+#         %{assigns: %{username: username, topic: topic}} = socket
+#       )
+#       when not is_nil(username) do
+#     changeset = change_message(params)
+
+#     if changeset.valid? do
+#       message = %{
+#         id: Ecto.UUID.generate(),
+#         username: username,
+#         message: Ecto.Changeset.get_change(changeset, :message),
+#         type: :message,
+#         # Ensure topic is included
+#         topic: topic
+#       }
+
+#       IO.inspect(message, label: "Broadcasting Message")
+
+#       # Use the topic
+#       Phoenix.PubSub.broadcast(App.PubSub, topic, message)
+#       {:noreply, assign(socket, :form, to_form(change_message(%{}), as: :chat))}
+#     else
+#       {:noreply, assign(socket, :form, to_form(changeset, as: :chat))}
+#     end
+#   end
+
+#   def handle_info(%{type: :message, id: _, message: message, username: username, topic: topic} = msg, socket) do
+#     # You can use the whole map if you prefer: msg
+#     updated_socket =
+#       stream_insert(socket, :messages, msg)
+
+#     {:noreply, updated_socket}
+#   end
+
+#   def handle_info(%{message: _} = message, %{assigns: %{topic: topic}} = socket) do
+#     IO.inspect(topic, label: "Current Topic")
+#     IO.inspect(message, label: "Received Message")
+
+#     if message.topic == topic do
+#       socket = stream_insert(socket, :messages, message)
+#       IO.inspect(socket.assigns.streams.messages, label: "Updated Stream Messages")
+#       {:noreply, socket}
+#     else
+#       {:noreply, socket}
+#     end
+#   end
+
+#   defp change_message(params) do
+#     {%{}, %{message: :string}}
+#     |> Ecto.Changeset.cast(params, [:message])
+#     |> Ecto.Changeset.validate_required(:message)
+#     |> Ecto.Changeset.validate_length(:message, max: 255)
+#   end
+# end
+
+# defmodule AppWeb.Components.Live.Chat do
+#   use AppWeb, :live_component
+
+#   # will render chat, bottom message form and the modal (if liveaction == :join)
+#   @impl true
+#   def render(assigns) do
+#     ~H"""
+#     <div>
+#       <ul id="messages" phx-update="stream" class="space-y-4 pb-20" phx-hook="AutoScroll">
+#         <li
+#           :for={{dom_id, message} <- @streams.messages}
+#           id={dom_id}
+#           phx-mounted={JS.push_focus(to: "#chat_message")}
+#         >
+#           <div class="flex items-start gap-2.5">
+#             <div class="flex flex-col gap-1 w-full max-w-[320px]">
+#               <div class="flex items-center space-x-2 rtl:space-x-reverse">
+#                 <span class="text-sm font-semibold text-gray-900 dark:text-white">
+#                   {message.username}
+#                 </span>
+#               </div>
+#               <div class="flex flex-col leading-1.5 p-4 border-gray-200 bg-gray-100 rounded-e-xl rounded-es-xl dark:bg-gray-700">
+#                 <p class="text-sm font-normal text-gray-900 dark:text-white">
+#                   {message.message}
+#                 </p>
+#               </div>
+#             </div>
+#           </div>
+#         </li>
+#       </ul>
+#       <div class="fixed bottom-0 left-0 right-0 bg-gray-100 h-auto justify-center dark:bg-gray-800 flex">
+#         <.form
+#           :if={@username}
+#           class="p-6 sm:flex gap-4 w-full items-end"
+#           for={@form}
+#           phx-change="change-message"
+#           phx-submit="send-message"
+#         >
+#           <.input field={@form[:message]} placeholder="Type Message" wrapper_class="sm:flex-1" />
+#           <div>
+#             <.button type="submit" class="w-full">{gettext("Send Message")}</.button>
+#           </div>
+#         </.form>
+#       </div>
+#     </div>
+#     """
+#   end
+
+#   # will set up some basic assigns and our message stream
+#   @impl true
+#   def mount(_params, _session, socket) do
+#     topic = "chat:#{socket.assigns.game_id}"
+
+#     if connected?(socket), do: Phoenix.PubSub.subscribe(App.PubSub, topic)
+
+#     {:ok,
+#     socket
+#     |> assign(:form, to_form(change_message(%{}), as: :chat))
+#     |> assign(:username, nil)
+#     |> assign(:chat_topic, topic)
+#     |> stream(:messages, [])}
+#   end
+
+#   # will clean up/provide :username_form depending on whether we are on join page or not
+#   @impl true
+#   def handle_params(_unsigned_params, _uri, socket) do
+#     case socket.assigns.live_action do
+#       :chat ->
+#         {:noreply, assign(socket, :username_form, nil)}
+
+#       :join ->
+#         {:noreply, assign(socket, :username_form, to_form(change_username(%{}), as: :user))}
+#     end
+#   end
+
+#   # triggered when changing the message
+#   @impl true
+#   def handle_event("change-message", %{"chat" => params}, socket) do
+#     changeset = params |> change_message() |> Map.put(:action, :validate)
+#     {:noreply, assign(socket, :form, to_form(changeset, as: :chat))}
+#   end
+
+#   # triggered when submitting the message
+#   def handle_event(
+#         "send-message",
+#         %{"chat" => params},
+#         %{assigns: %{username: username}} = socket
+#       )
+#       when not is_nil(username) do
+#     changeset = change_message(params)
+
+#     if changeset.valid? do
+#       message = %{
+#         id: Ecto.UUID.generate(),
+#         username: socket.assigns.username,
+#         message: Ecto.Changeset.get_change(changeset, :message),
+#         type: :message
+#       }
+
+#       Phoenix.PubSub.broadcast(App.PubSub, socket.assigns.chat_topic, message)
+
+#       {:noreply, assign(socket, :form, to_form(change_message(%{}), as: :chat))}
+#     else
+#       {:noreply, assign(socket, :form, to_form(changeset, as: :chat))}
+#     end
+#   end
+
+#   # triggered when changing the username
+#   def handle_event("change-username", %{"user" => params}, socket) do
+#     changeset = params |> change_username() |> Map.put(:action, :validate)
+#     {:noreply, assign(socket, :username_form, to_form(changeset, as: :user))}
+#   end
+
+#   # triggered when submitting the username / joining the chat
+#   def handle_event("join-chat", %{"user" => params}, socket) do
+#     changeset = change_username(params)
+
+#     if changeset.valid? do
+#       username = Ecto.Changeset.get_change(changeset, :username)
+
+#       message = %{
+#         id: Ecto.UUID.generate(),
+#         username: username,
+#         message: "#{username} joined the chat",
+#         type: :user_joined
+#       }
+
+#       Phoenix.PubSub.broadcast(App.PubSub, socket.assigns.chat_topic, message)
+
+#       {:noreply,
+#        socket
+#        |> assign(:username, username)
+#        |> push_patch(to: ~p"/chat")}
+#     else
+#       {:noreply, assign(socket, :username_form, to_form(changeset, as: :user))}
+#     end
+#   end
+
+#   # triggered when leaving the chat
+#   def handle_event("leave-chat", _params, socket) do
+#     message = %{
+#       id: Ecto.UUID.generate(),
+#       username: socket.assigns.username,
+#       message: "#{socket.assigns.username} left the chat",
+#       type: :user_left
+#     }
+
+#     Phoenix.PubSub.broadcast(App.PubSub, socket.assigns.chat_topic, message)
+
+#     {:noreply,
+#      socket
+#      |> assign(:username, nil)
+#      |> push_patch(to: ~p"/chat")}
+#   end
+
+#   def handle_event(event, params, socket) do
+#     AppWeb.LiveHelper.handle_event(event, params, socket)
+#   end
+
+#   # will add the message to the stream
+#   # triggered at all sockets by a broadcast from any socket.
+#   @impl true
+#   def handle_info(%{message: _i_dont_care} = message, socket) do
+#     {:noreply, stream_insert(socket, :messages, message)}
+#   end
+
+#   def handle_info(message, socket) do
+#     AppWeb.LiveHelper.handle_info(message, socket)
+#   end
+
+#   # some helper functions to create inline ecto changesets without schema
+#   @types %{message: :string}
+#   defp change_message(params) do
+#     {%{}, @types}
+#     |> Ecto.Changeset.cast(params, Map.keys(@types))
+#     |> Ecto.Changeset.validate_required(:message)
+#     |> Ecto.Changeset.validate_length(:message, max: 255)
+#   end
+
+#   @types %{username: :string}
+#   defp change_username(params) do
+#     {%{}, @types}
+#     |> Ecto.Changeset.cast(params, Map.keys(@types))
+#     |> Ecto.Changeset.validate_required(:username)
+#     |> Ecto.Changeset.validate_length(:username, max: 16)
+#   end
+# end
+
+defmodule AppWeb.Components.Live.Chat do
+  use AppWeb, :live_component
+
+  @impl true
+  def mount(socket) do
+    IO.inspect(:mounting_component, label: "Chat Component Mount")
+    {:ok, stream(socket, :messages, [])}
+  end
+
+
+  @impl true
+  def render(assigns) do
+    ~H"""
+    <div>
+      <ul
+        id="messages"
+        phx-update="stream"
+        class="space-y-4 pb-20"
+        phx-target={@myself}
+        phx-hook="AutoScroll"
+      >
+        <li
+          :for={{dom_id, message} <- @streams.messages}
+          id={dom_id}
+        >
+          <div class={"flex items-start gap-2.5 " <> if @username == message.username, do: "justify-end", else: "justify-start"}>
+            <div class={"flex flex-col gap-1 w-full max-w-[320px] " <> if @username == message.username, do: "items-end", else: "items-start"}>
+              <%= if message.type == :message do %>
+                <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                  <span class="text-sm font-semibold text-gray-900 dark:text-white">
+                    {message.username}
+                  </span>
+                </div>
+                <div class={
+                  "flex flex-col leading-1.5 p-4 border rounded-xl " <>
+                  if @username == message.username do
+                    "bg-blue-500 text-white"
+                  else
+                    "bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-white"
+                  end
+                }>
+                  <p class="text-sm font-normal">
+                    {message.message}
+                  </p>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="fixed bottom-0 bg-gray-100 h-auto justify-center dark:bg-gray-800 w-full">
+        <form
+          :if={@username}
+          class="p-6 sm:flex gap-4 items-end"
+          phx-change="change-message"
+          phx-submit="send-message"
+          phx-target={@myself}
+        >
+          <.input
+            field={@form[:message]}
+            id="chat_message"
+            name="chat[message]"
+            placeholder="Type Message"
+            wrapper_class="sm:flex-1"
+          />
+          <div>
+            <.button type="submit" class="w-full">Send</.button>
+          </div>
+        </form>
+      </div>
+    </div>
+    """
+  end
+
+  @impl true
+  def update(assigns, socket) do
+    topic = "game:#{assigns.game_id}"
+    IO.inspect(topic, label: "Chat Update Topic")
+
+    if connected?(socket) and assigns.game_id do
+      IO.inspect("Chat Component Subscribed to: #{topic}", label: "DEBUG")
+      Phoenix.PubSub.subscribe(App.PubSub, topic)
+    end
+
+    socket =
+      socket
+      |> assign(assigns)
+      |> assign(:topic, topic)
+      |> assign(:form, to_form(change_message(%{}), as: :chat))
+      |> maybe_stream_messages()
+
+    IO.inspect(socket.assigns.streams, label: "Streams After Update")
+
+    {:ok, socket}
+  end
+
+  defp maybe_stream_messages(socket) do
+    if Map.has_key?(socket.assigns.streams, :messages) do
+      IO.inspect(:messages_already_streamed, label: "DEBUG")
+      socket
+    else
+      IO.inspect(:initializing_message_stream, label: "DEBUG")
+      stream(socket, :messages, [])
+    end
+  end
+
+  @impl true
+  def handle_event("change-message", %{"chat" => params}, socket) do
+    changeset = params |> change_message() |> Map.put(:action, :validate)
+    {:noreply, assign(socket, :form, to_form(changeset, as: :chat))}
+  end
+
+  def handle_event(
+        "send-message",
+        %{"chat" => params},
+        %{assigns: %{username: username, topic: topic}} = socket
+      )
+      when not is_nil(username) do
+    changeset = change_message(params)
+
+    if changeset.valid? do
+      message = %{
+        id: Ecto.UUID.generate(),
+        username: username,
+        message: Ecto.Changeset.get_change(changeset, :message),
+        type: :message,
+        topic: topic
+      }
+
+      IO.inspect(message, label: "Broadcasting Message")
+
+      Phoenix.PubSub.broadcast(App.PubSub, topic, message)
+
+      {:noreply,
+       socket
+       |> assign(:form, to_form(change_message(%{}), as: :chat))
+       |> push_event("focus_input", %{id: "chat_message"})}
+    else
+      {:noreply, assign(socket, :form, to_form(changeset, as: :chat))}
+    end
+  end
+
+  def handle_info(
+        %{type: :message, topic: msg_topic} = msg,
+        %{assigns: %{topic: topic}} = socket
+      ) do
+    IO.inspect(msg, label: "Received broadcast in handle_info")
+    IO.inspect({msg_topic, topic}, label: "Comparing topics")
+
+    if msg_topic == topic do
+      IO.inspect(:inserting_stream, label: "DEBUG")
+      IO.inspect(socket.assigns.streams, label: "Streams Before Insert")
+      {:noreply, stream_insert(socket, :messages, msg)}
+    else
+      IO.inspect(:skipping_message_wrong_topic, label: "DEBUG")
+      {:noreply, socket}
+    end
+  end
+
+  defp change_message(params) do
+    {%{}, %{message: :string}}
+    |> Ecto.Changeset.cast(params, [:message])
+    |> Ecto.Changeset.validate_required(:message)
+    |> Ecto.Changeset.validate_length(:message, max: 255)
+  end
+end

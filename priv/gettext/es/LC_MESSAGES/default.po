@@ -1,0 +1,1049 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/app_web/components/UI/footer.ex:22
+#, elixir-autogen, elixir-format
+msgid ". All Rights Reserved."
+msgstr ". Todos los derechos reservados."
+
+#: lib/app_web/components/UI/table.ex:50
+#: lib/app_web/components/core_components.ex:509
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "Acciones"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:96
+#: lib/app_web/live/pages/home_live.ex:61
+#: lib/app_web/live/pages/practice_live.ex:67
+#, elixir-autogen, elixir-format
+msgid "Analyze the score."
+msgstr "Analizar la puntuación."
+
+#: lib/app_web/components/core_components.ex:161
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr "Intentando reconectar"
+
+#: lib/app_web/live/pages/home_live.ex:134
+#: lib/app_web/live/pages/player_live.ex:168
+#: lib/app_web/live/pages/player_live.ex:506
+#, elixir-autogen, elixir-format
+msgid "Choose a secret word."
+msgstr "Elige una palabra secreta."
+
+#: lib/app_web/live/pages/home_live.ex:204
+#, elixir-autogen, elixir-format
+msgid "Create Game"
+msgstr "Crear Juego"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:81
+#: lib/app_web/live/pages/home_live.ex:178
+#, elixir-autogen, elixir-format
+msgid "Daily Jotto"
+msgstr "Jotto Diario"
+
+#: lib/app_web/live/pages/home_live.ex:85
+#, elixir-autogen, elixir-format
+msgid "Daily Jotto:"
+msgstr "Jotto Diario:"
+
+#: lib/app_web/live/chat_live.ex:76
+#, elixir-autogen, elixir-format
+msgid "Enter your name"
+msgstr "Introduce tu nombre"
+
+#: lib/app_web/components/core_components.ex:152
+#, elixir-autogen, elixir-format
+msgid "Error!"
+msgstr "¡Error!"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:90
+#: lib/app_web/live/pages/home_live.ex:55
+#: lib/app_web/live/pages/practice_live.ex:61
+#, elixir-autogen, elixir-format
+msgid "Guess a 5-letter word."
+msgstr "Adivina una palabra de 5 letras."
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:114
+#: lib/app_web/live/pages/home_live.ex:79
+#: lib/app_web/live/pages/practice_live.ex:85
+#, elixir-autogen, elixir-format
+msgid "Guess the correct 5-letter word within the allowed number of tries."
+msgstr "Adivina la palabra correcta de 5 letras dentro del número permitido de intentos."
+
+#: lib/app_web/components/core_components.ex:173
+#, elixir-autogen, elixir-format
+msgid "Hang in there while we get back on track"
+msgstr "Espera mientras volvemos a la normalidad"
+
+#: lib/app_web/components/UI/navbar.ex:107
+#, elixir-autogen, elixir-format
+msgid "Home"
+msgstr "Inicio"
+
+#: lib/app_web/live/pages/home_live.ex:49
+#: lib/app_web/live/pages/practice_live.ex:55
+#, elixir-autogen, elixir-format
+msgid "In Jotto, you'll be guessing a secret 5-letter word. After each guess, you'll receive a score indicating how many letters in your guess match the secret word, regardless of their position."
+msgstr "En Jotto, adivinarás una palabra secreta de 5 letras. Después de cada intento, recibirás una puntuación que indica cuántas letras de tu intento coinciden con la palabra secreta, sin importar su posición."
+
+#: lib/app_web/live/pages/home_live.ex:128
+#: lib/app_web/live/pages/player_live.ex:162
+#: lib/app_web/live/pages/player_live.ex:500
+#, elixir-autogen, elixir-format
+msgid "In this mode, you'll play against a friend. One of you will choose a secret 5-letter word, and the other will try to guess it."
+msgstr "En este modo, jugarás contra un amigo. Uno de ustedes elegirá una palabra secreta de 5 letras, y el otro intentará adivinarla."
+
+#: lib/app_web/live/chat_live.ex:48
+#: lib/app_web/live/chat_live.ex:82
+#, elixir-autogen, elixir-format
+msgid "Join Chat"
+msgstr "Unirse al chat"
+
+#: lib/app_web/components/UI/footer.ex:22
+#, elixir-autogen, elixir-format
+msgid "Kate Douglass"
+msgstr "Kate Douglass"
+
+#: lib/app_web/live/chat_live.ex:57
+#, elixir-autogen, elixir-format
+msgid "Leave Chat"
+msgstr "Salir del Chat"
+
+#: lib/app_web/components/UI/footer.ex:59
+#, elixir-autogen, elixir-format
+msgid "Let us know how we can help you"
+msgstr "Háganos saber cómo podemos ayudarle."
+
+#: lib/app_web/components/layouts/root.html.heex:53
+#: lib/app_web/live/user_confirmation_instructions_live.ex:25
+#: lib/app_web/live/user_confirmation_live.ex:22
+#: lib/app_web/live/user_forgot_password_live.ex:24
+#: lib/app_web/live/user_login_live.ex:34
+#: lib/app_web/live/user_registration_live.ex:17
+#: lib/app_web/live/user_reset_password_live.ex:35
+#, elixir-autogen, elixir-format
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+#: lib/app_web/live/pages/home_live.ex:268
+#, elixir-autogen, elixir-format
+msgid "Login or Signup"
+msgstr "Iniciar Sesión o Registrarse"
+
+#: lib/app_web/components/layouts/root.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "Logout"
+msgstr "Cerrer Sesión"
+
+#: lib/app_web/live/chat_live.ex:72
+#, elixir-autogen, elixir-format
+msgid "Name"
+msgstr "Nombre"
+
+#: lib/app_web/live/pages/home_live.ex:87
+#, elixir-autogen, elixir-format
+msgid "One new word per day, compete with other players."
+msgstr "Una palabra nueva por día, compite con otros jugadores."
+
+#: lib/app_web/components/UI/footer.ex:29
+#: lib/app_web/live/pages/home_live.ex:208
+#: lib/app_web/live/pages/player_live.ex:232
+#: lib/app_web/live/pages/player_live.ex:571
+#: lib/app_web/live/user_registration_live.ex:33
+#: lib/app_web/live/user_reset_password_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Oops, something went wrong! Please check the errors below."
+msgstr "¡Ups, algo salió mal! Por favor, revisa los errores a continuación."
+
+#: lib/app_web/components/UI/navbar.ex:76
+#, elixir-autogen, elixir-format
+msgid "Open main menu"
+msgstr "Abrir menú principal"
+
+#: lib/app_web/live/pages/home_live.ex:256
+#: lib/app_web/live/pages/player_live.ex:281
+#: lib/app_web/live/pages/player_live.ex:621
+#, elixir-autogen, elixir-format
+msgid "Play Jotto"
+msgstr "Jugar Jotto"
+
+#: lib/app_web/live/pages/home_live.ex:196
+#, elixir-autogen, elixir-format
+msgid "Play With Friend"
+msgstr "Jugar Con un Amigo"
+
+#: lib/app_web/live/pages/home_live.ex:93
+#: lib/app_web/live/pages/practice_live.ex:93
+#, elixir-autogen, elixir-format
+msgid "Play unlimited games, and hone your skills."
+msgstr "Juega juegos ilimitados y perfecciona tus habilidades."
+
+#: lib/app_web/components/UI/navbar.ex:123
+#: lib/app_web/live/pages/home_live.ex:187
+#, elixir-autogen, elixir-format
+msgid "Practice"
+msgstr "Práctica"
+
+#: lib/app_web/live/pages/home_live.ex:91
+#: lib/app_web/live/pages/practice_live.ex:91
+#, elixir-autogen, elixir-format
+msgid "Practice:"
+msgstr "Práctica:"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:104
+#: lib/app_web/live/pages/home_live.ex:69
+#: lib/app_web/live/pages/practice_live.ex:75
+#, elixir-autogen, elixir-format
+msgid "Refine your guesses."
+msgstr "Afina tus conjeturas."
+
+#: lib/app_web/components/layouts/root.html.heex:45
+#: lib/app_web/live/user_confirmation_instructions_live.ex:24
+#: lib/app_web/live/user_confirmation_live.ex:21
+#: lib/app_web/live/user_forgot_password_live.ex:23
+#: lib/app_web/live/user_reset_password_live.ex:34
+#, elixir-autogen, elixir-format
+msgid "Register"
+msgstr "Registrarse"
+
+#: lib/app_web/live/pages/home_live.ex:236
+#, elixir-autogen, elixir-format
+msgid "Room Name"
+msgstr "Nombre de la Sala"
+
+#: lib/app_web/live/chat_live.ex:60
+#, elixir-autogen, elixir-format
+msgid "Send Message"
+msgstr "Enviar Mensaje"
+
+#: lib/app_web/components/UI/footer.ex:92
+#, elixir-autogen, elixir-format
+msgid "Send message"
+msgstr "Enviar mensaje"
+
+#: lib/app_web/components/layouts/root.html.heex:25
+#: lib/app_web/live/pages/player_live.ex:122
+#: lib/app_web/live/pages/player_live.ex:458
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "Ajustes"
+
+#: lib/app_web/live/pages/home_live.ex:46
+#, elixir-autogen, elixir-format
+msgid "Solo Player (Daily & Practice)"
+msgstr "Jugador Solo (Diario y Práctica)"
+
+#: lib/app_web/components/core_components.ex:168
+#: lib/app_web/live/pages/player_live.ex:73
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "¡Algo salió mal!"
+
+#: lib/app_web/components/UI/footer.ex:53
+#, elixir-autogen, elixir-format
+msgid "Subject"
+msgstr "Asunto"
+
+#: lib/app_web/components/core_components.ex:151
+#, elixir-autogen, elixir-format
+msgid "Success!"
+msgstr "¡Éxito!"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:98
+#: lib/app_web/live/pages/home_live.ex:63
+#: lib/app_web/live/pages/practice_live.ex:69
+#, elixir-autogen, elixir-format
+msgid "The score will tell you how many letters you have correct. For example, a score of 3 means 3 of your letters are in the secret word, but not necessarily in the correct positions."
+msgstr "La puntuación te dirá cuántas letras tienes correctas. Por ejemplo, una puntuación de 3 significa que 3 de tus letras están en la palabra secreta, pero no necesariamente en las posiciones correctas."
+
+#: lib/app_web/live/pages/home_live.ex:165
+#: lib/app_web/live/pages/player_live.ex:197
+#: lib/app_web/live/pages/player_live.ex:537
+#, elixir-autogen, elixir-format
+msgid "To start, create a room, and send the room link to your friend."
+msgstr "Para empezar, crea una sala y envía el enlace de la sala a tu amigo."
+
+#: lib/app_web/components/UI/navbar.ex:63
+#, elixir-autogen, elixir-format
+msgid "Toggle dark/light mode"
+msgstr "Alternar modo oscuro/claro"
+
+#: lib/app_web/live/pages/home_live.ex:125
+#: lib/app_web/live/pages/player_live.ex:159
+#: lib/app_web/live/pages/player_live.ex:497
+#, elixir-autogen, elixir-format
+msgid "Two Player (Play With Friend)"
+msgstr "Dos Jugadores (Jugar con Amigo)"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:92
+#: lib/app_web/live/pages/home_live.ex:57
+#: lib/app_web/live/pages/practice_live.ex:63
+#, elixir-autogen, elixir-format
+msgid "Type in your guess and submit it."
+msgstr "Escribe tu adivinanza y envíala."
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:106
+#: lib/app_web/live/pages/home_live.ex:71
+#: lib/app_web/live/pages/practice_live.ex:77
+#, elixir-autogen, elixir-format
+msgid "Use the score information to make better guesses. Try to figure out which letters are correct and where they belong."
+msgstr "Usa la información de la puntuación para hacer mejores adivinanzas. Intenta averiguar qué letras son correctas y dónde pertenecen."
+
+#: lib/app_web/live/pages/home_live.ex:217
+#: lib/app_web/live/user_registration_live.ex:37
+#: lib/app_web/live/user_settings_live.ex:43
+#, elixir-autogen, elixir-format
+msgid "Username"
+msgstr "Usuario"
+
+#: lib/app_web/components/core_components.ex:156
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "No podemos encontrar internet"
+
+#: lib/app_web/live/pages/home_live.ex:171
+#, elixir-autogen, elixir-format
+msgid "Welcome to Jotto!"
+msgstr "¡Bienvenido a Jotto!"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:112
+#: lib/app_web/live/pages/home_live.ex:77
+#: lib/app_web/live/pages/practice_live.ex:83
+#, elixir-autogen, elixir-format
+msgid "Win the game."
+msgstr "Ganar el juego."
+
+#: lib/app_web/live/pages/home_live.ex:242
+#, elixir-autogen, elixir-format
+msgid "Your Jotto Room"
+msgstr "Su Sala de Jotto"
+
+#: lib/app_web/components/UI/footer.ex:35
+#, elixir-autogen, elixir-format
+msgid "Your email"
+msgstr "Su correo electrónico"
+
+#: lib/app_web/components/UI/footer.ex:71
+#, elixir-autogen, elixir-format
+msgid "Your message"
+msgstr "Su mensaje"
+
+#: lib/app_web/components/UI/footer.ex:78
+#, elixir-autogen, elixir-format
+msgid "Your message..."
+msgstr "Su mensaje..."
+
+#: lib/app_web/components/core_components.ex:131
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "cerrar"
+
+#: lib/app_web/live/chat_live.ex:34
+#, elixir-autogen, elixir-format
+msgid "joined the chat."
+msgstr "se unió al chat."
+
+#: lib/app_web/live/chat_live.ex:38
+#, elixir-autogen, elixir-format
+msgid "left the chat."
+msgstr "salió del chat."
+
+#: lib/app_web/components/UI/footer.ex:41
+#, elixir-autogen, elixir-format
+msgid "name@company.com"
+msgstr "nombre@empresa.com"
+
+#: lib/app_web/live/pages/home_live.ex:224
+#, elixir-autogen, elixir-format
+msgid "your_username"
+msgstr "su_usuario"
+
+#: lib/app_web/components/UI/footer.ex:21
+#, elixir-autogen, elixir-format
+msgid "© 2025"
+msgstr "© 2025"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:76
+#: lib/app_web/live/pages/home_live.ex:27
+#: lib/app_web/live/pages/home_live.ex:106
+#: lib/app_web/live/pages/player_live.ex:154
+#: lib/app_web/live/pages/player_live.ex:492
+#: lib/app_web/live/pages/practice_live.ex:47
+#, elixir-autogen, elixir-format
+msgid "How to Play Jotto"
+msgstr "Cómo Jugar Jotto"
+
+#: lib/app_web/live/pages/practice_live.ex:106
+#, elixir-autogen, elixir-format
+msgid "Stats"
+msgstr "Estadísticas"
+
+#: lib/app_web/components/UI/contact_drawer.ex:88
+#, elixir-autogen, elixir-format
+msgid "610-314-6006"
+msgstr "610-314-6006"
+
+#: lib/app_web/components/UI/contact_drawer.ex:81
+#, elixir-autogen, elixir-format
+msgid "Close menu"
+msgstr "Cerrar menú"
+
+#: lib/app_web/components/UI/contact_drawer.ex:35
+#, elixir-autogen, elixir-format
+msgid "Contact Me"
+msgstr "Contáctame"
+
+#: lib/app_web/components/UI/contact_drawer.ex:59
+#, elixir-autogen, elixir-format
+msgid "Contact us"
+msgstr "Contáctenos"
+
+#: lib/app_web/components/UI/contact_drawer.ex:85
+#, elixir-autogen, elixir-format
+msgid "ked031@bucknell.edu"
+msgstr "ked031@bucknell.edu"
+
+#: lib/app_web/components/live/poll_component.ex:17
+#, elixir-autogen, elixir-format
+msgid "Results"
+msgstr "Resultados"
+
+#: lib/app_web/components/live/poll_component.ex:9
+#, elixir-autogen, elixir-format
+msgid "Total Votes:"
+msgstr "Votos Totales"
+
+#: lib/app_web/components/live/rate_component.ex:7
+#, elixir-autogen, elixir-format
+msgid "Who is more attractive?"
+msgstr "¿Quién es más atractivo?"
+
+#: lib/app_web/components/live/poll_component.ex:28
+#, elixir-autogen, elixir-format
+msgid "votes"
+msgstr "votos"
+
+#: lib/app_web/components/live/poll_component.ex:17
+#, elixir-autogen, elixir-format
+msgid "Hide"
+msgstr "Esconder"
+
+#: lib/app_web/components/live/poll_component.ex:17
+#, elixir-autogen, elixir-format
+msgid "Show"
+msgstr "Mostrar"
+
+#: lib/app_web/live/user_settings_live.ex:167
+#, elixir-autogen, elixir-format
+msgid "A link to confirm your email change has been sent to the new address."
+msgstr "Se ha enviado un enlace para confirmar el cambio de correo electrónico a la nueva dirección."
+
+#: lib/app_web/live/user_settings_live.ex:9
+#, elixir-autogen, elixir-format
+msgid "Account Settings"
+msgstr "Ajustes de la Cuenta"
+
+#: lib/app_web/live/user_registration_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "Already registered?"
+msgstr "¿Ya se registró?"
+
+#: lib/app_web/live/user_settings_live.ex:32
+#, elixir-autogen, elixir-format
+msgid "Change Email"
+msgstr "Cambiar Correo Electrónico"
+
+#: lib/app_web/live/user_settings_live.ex:98
+#, elixir-autogen, elixir-format
+msgid "Change Password"
+msgstr "Cambiar Contraseña"
+
+#: lib/app_web/live/user_settings_live.ex:55
+#, elixir-autogen, elixir-format
+msgid "Change Username"
+msgstr "Cambiar Nombre de Usuario"
+
+#: lib/app_web/live/user_confirmation_live.ex:9
+#, elixir-autogen, elixir-format
+msgid "Confirm Account"
+msgstr "Confirmar Cuenta"
+
+#: lib/app_web/live/user_confirmation_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "Confirm my account"
+msgstr "Confirmar Mi Cuenta"
+
+#: lib/app_web/live/user_reset_password_live.ex:25
+#: lib/app_web/live/user_settings_live.ex:85
+#, elixir-autogen, elixir-format
+msgid "Confirm new password"
+msgstr "Confirmar nueva contraseña"
+
+#: lib/app_web/live/user_registration_live.ex:41
+#, elixir-autogen, elixir-format
+msgid "Create an account"
+msgstr "Crear una cuenta"
+
+#: lib/app_web/live/user_settings_live.ex:27
+#: lib/app_web/live/user_settings_live.ex:49
+#: lib/app_web/live/user_settings_live.ex:91
+#, elixir-autogen, elixir-format
+msgid "Current password"
+msgstr "Contraseña actual"
+
+#: lib/app_web/live/user_login_live.ex:13
+#, elixir-autogen, elixir-format
+msgid "Don't have an account?"
+msgstr "¿No tiene una cuenta?"
+
+#: lib/app_web/live/user_confirmation_instructions_live.ex:15
+#: lib/app_web/live/user_forgot_password_live.ex:15
+#: lib/app_web/live/user_login_live.ex:22
+#: lib/app_web/live/user_registration_live.ex:36
+#: lib/app_web/live/user_settings_live.ex:21
+#, elixir-autogen, elixir-format
+msgid "Email"
+msgstr "Correo Electrónico"
+
+#: lib/app_web/live/user_settings_live.ex:116
+#, elixir-autogen, elixir-format
+msgid "Email change link is invalid or it has expired."
+msgstr "El enlace para cambiar el correo electrónico es inválido o ha expirado."
+
+#: lib/app_web/live/user_settings_live.ex:113
+#, elixir-autogen, elixir-format
+msgid "Email changed successfully."
+msgstr "Correo electrónico cambiado con éxito."
+
+#: lib/app_web/controllers/message_controller.ex:28
+#, elixir-autogen, elixir-format
+msgid "Failed to create message."
+msgstr "No se pudo crear el mensaje."
+
+#: lib/app_web/live/user_forgot_password_live.ex:10
+#: lib/app_web/live/user_login_live.ex:29
+#, elixir-autogen, elixir-format
+msgid "Forgot your password?"
+msgstr "¿Olvidó su contraseña?"
+
+#: lib/app_web/live/user_confirmation_instructions_live.ex:44
+#, elixir-autogen, elixir-format
+msgid "If your email is in our system and it has not been confirmed yet, you will receive an email with instructions shortly."
+msgstr "Si su correo electrónico está en nuestro sistema y aún no ha sido confirmado, recibirá un correo electrónico con instrucciones en breve."
+
+#: lib/app_web/live/user_forgot_password_live.ex:43
+#, elixir-autogen, elixir-format
+msgid "If your email is in our system, you will receive instructions to reset your password shortly."
+msgstr "Si su correo electrónico está en nuestro sistema, recibirá instrucciones para restablecer su contraseña en breve."
+
+#: lib/app_web/controllers/user_session_controller.ex:31
+#, elixir-autogen, elixir-format
+msgid "Invalid email or password"
+msgstr "Correo electrónico o contraseña inválidos"
+
+#: lib/app_web/live/user_login_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "Log in to account"
+msgstr "Iniciar sesión en la cuenta"
+
+#: lib/app_web/controllers/user_session_controller.ex:39
+#, elixir-autogen, elixir-format
+msgid "Logged out successfully."
+msgstr "Sesión cerrado con éxito"
+
+#: lib/app_web/live/user_settings_live.ex:10
+#, elixir-autogen, elixir-format
+msgid "Manage your account email address and password settings"
+msgstr "Administrar la dirección de correo electrónico de su cuenta y la configuración de la contraseña"
+
+#: lib/app_web/controllers/message_controller.ex:23
+#, elixir-autogen, elixir-format
+msgid "Message created successfully."
+msgstr "Mensaje creado con éxito"
+
+#: lib/app_web/controllers/message_controller.ex:43
+#, elixir-autogen, elixir-format
+msgid "Message deleted successfully."
+msgstr "Mensaje eliminado con éxito"
+
+#: lib/app_web/live/user_reset_password_live.ex:21
+#: lib/app_web/live/user_settings_live.ex:79
+#, elixir-autogen, elixir-format
+msgid "New password"
+msgstr "Nueva contraseña"
+
+#: lib/app_web/live/user_confirmation_instructions_live.ex:10
+#, elixir-autogen, elixir-format
+msgid "No confirmation instructions received?"
+msgstr "¿No recibió instrucciones de confirmación?"
+
+#: lib/app_web/live/user_login_live.ex:24
+#: lib/app_web/live/user_registration_live.ex:38
+#, elixir-autogen, elixir-format
+msgid "Password"
+msgstr "Contraseña"
+
+#: lib/app_web/live/user_reset_password_live.ex:63
+#, elixir-autogen, elixir-format
+msgid "Password reset successfully."
+msgstr "Contraseña restablecida con éxito."
+
+#: lib/app_web/live/user_registration_live.ex:13
+#, elixir-autogen, elixir-format
+msgid "Register for an account"
+msgstr "Registrarse para una cuenta"
+
+#: lib/app_web/live/user_confirmation_instructions_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Resend confirmation instructions"
+msgstr "Reenviar instrucciones de confirmación"
+
+#: lib/app_web/live/user_reset_password_live.ex:9
+#: lib/app_web/live/user_reset_password_live.ex:29
+#, elixir-autogen, elixir-format
+msgid "Reset Password"
+msgstr "Restablecer Contraseña"
+
+#: lib/app_web/live/user_reset_password_live.ex:94
+#, elixir-autogen, elixir-format
+msgid "Reset password link is invalid or it has expired."
+msgstr "El enlace para restablecer la contraseña es inválido o ha expirado."
+
+#: lib/app_web/live/user_forgot_password_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Send password reset instructions"
+msgstr "Enviar instrucciones para restablecer la contraseña."
+
+#: lib/app_web/live/user_login_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "Sign up"
+msgstr "Registrarse"
+
+#: lib/app_web/live/user_confirmation_live.ex:57
+#, elixir-autogen, elixir-format
+msgid "User confirmation link is invalid or it has expired."
+msgstr "El enlace de confirmación del usuario es inválido o ha expirado."
+
+#: lib/app_web/live/user_confirmation_live.ex:40
+#, elixir-autogen, elixir-format
+msgid "User confirmed successfully."
+msgstr "Usuario confirmado con éxito."
+
+#: lib/app_web/live/user_settings_live.ex:201
+#, elixir-autogen, elixir-format
+msgid "Username updated successfully."
+msgstr "Nombre de usuario actualizado con éxito."
+
+#: lib/app_web/live/user_confirmation_instructions_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "We'll send a new confirmation link to your inbox"
+msgstr "Le enviaremos un nuevo enlace de confirmación a su bandeja de entrada."
+
+#: lib/app_web/live/user_forgot_password_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "We'll send a password reset link to your inbox"
+msgstr "Le enviaremos un enlace para restablecer la contraseña a su bandeja de entrada."
+
+#: lib/app_web/user_auth.ex:174
+#: lib/app_web/user_auth.ex:239
+#, elixir-autogen, elixir-format
+msgid "You must log in to access this page."
+msgstr "Debe iniciar sesión para acceder a esta página."
+
+#: lib/app_web/live/user_login_live.ex:17
+#, elixir-autogen, elixir-format
+msgid "for an account now."
+msgstr "para una cuenta ahora."
+
+#: lib/app_web/live/user_registration_live.ex:19
+#, elixir-autogen, elixir-format
+msgid "to your account now."
+msgstr "a su cuenta ahora."
+
+#: lib/app_web/live/user_login_live.ex:27
+#, elixir-autogen, elixir-format
+msgid "Keep me logged in"
+msgstr "Mantenme conectado/a"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:378
+#: lib/app_web/live/pages/player_live.ex:1192
+#: lib/app_web/live/pages/practice_live.ex:331
+#, elixir-autogen, elixir-format
+msgid " is not in the word list."
+msgstr " no está en la lista de palabras."
+
+#: lib/app_web/components/UI/navbar.ex:131
+#, elixir-autogen, elixir-format
+msgid "2 Player"
+msgstr "2 Jugadores"
+
+#: lib/app_web/live/pages/player_live.ex:75
+#, elixir-autogen, elixir-format
+msgid "An unexpected error occurred. Please return to the previous working page or return home."
+msgstr "Ocurrió un error inesperado. Por favor, regresa a la página anterior o vuelve al inicio."
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:361
+#, elixir-autogen, elixir-format
+msgid "Could not save your game result."
+msgstr "No se pudo guardar el resultado de tu partida."
+
+#: lib/app_web/components/UI/navbar.ex:115
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Daily"
+msgstr "Diario"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:135
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Daily Stats"
+msgstr "Estadísticas Diarias"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:286
+#: lib/app_web/live/pages/player_live.ex:404
+#: lib/app_web/live/pages/player_live.ex:744
+#: lib/app_web/live/pages/practice_live.ex:264
+#, elixir-autogen, elixir-format
+msgid "Eliminating Alphabet"
+msgstr "Eliminando el Alfabeto"
+
+#: lib/app_web/live/pages/player_live.ex:80
+#, elixir-autogen, elixir-format
+msgid "Go Home"
+msgstr "Ir al Inicio"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:84
+#, elixir-autogen, elixir-format, fuzzy
+msgid "In the Daily Jotto, you'll be guessing a secret 5-letter word. After each guess, you'll receive the number of jots indicating how many letters in your guess match the secret word, regardless of their position."
+msgstr "En Jotto, adivinarás una palabra secreta de 5 letras. Después de cada intento, recibirás una puntuación que indica cuántas letras de tu intento coinciden con la palabra secreta, sin importar su posición."
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:378
+#: lib/app_web/live/pages/player_live.ex:1192
+#: lib/app_web/live/pages/practice_live.ex:331
+#, elixir-autogen, elixir-format
+msgid "Invalid guess: "
+msgstr "Intento inválido: "
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:149
+#: lib/app_web/live/pages/player_live.ex:370
+#: lib/app_web/live/pages/player_live.ex:710
+#: lib/app_web/live/pages/practice_live.ex:120
+#, elixir-autogen, elixir-format
+msgid "JOTTO"
+msgstr "JOTTO"
+
+#: lib/app_web/live/pages/player_live.ex:320
+#: lib/app_web/live/pages/player_live.ex:361
+#: lib/app_web/live/pages/player_live.ex:660
+#: lib/app_web/live/pages/player_live.ex:701
+#, elixir-autogen, elixir-format
+msgid "Next Round"
+msgstr "Siguiente Ronda"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:225
+#: lib/app_web/live/pages/player_live.ex:775
+#: lib/app_web/live/pages/player_live.ex:851
+#: lib/app_web/live/pages/player_live.ex:905
+#: lib/app_web/live/pages/player_live.ex:982
+#: lib/app_web/live/pages/practice_live.ex:203
+#, elixir-autogen, elixir-format
+msgid "No. of Jots"
+msgstr "No. de Jots"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:407
+#: lib/app_web/live/pages/practice_live.ex:369
+#, elixir-autogen, elixir-format
+msgid "Number of Games"
+msgstr "Número de Partidas"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:122
+#, elixir-autogen, elixir-format
+msgid "One new word per day. The word resets at midnight UTC."
+msgstr "Una nueva palabra por día. La palabra se reinicia a la medianoche UTC."
+
+#: lib/app_web/live/pages/player_live.ex:1348
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Opponent"
+msgstr "Oponente"
+
+#: lib/app_web/live/pages/player_live.ex:814
+#: lib/app_web/live/pages/player_live.ex:945
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Opponent is Guessing..."
+msgstr "El Oponente está Adivinando..."
+
+#: lib/app_web/live/pages/player_live.ex:384
+#: lib/app_web/live/pages/player_live.ex:724
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Opponent's Guesses"
+msgstr "Intentos del oponente"
+
+#: lib/app_web/live/pages/player_live.ex:764
+#: lib/app_web/live/pages/player_live.ex:894
+#, elixir-autogen, elixir-format
+msgid "Opponent's Secret Jotto Letters"
+msgstr "Letras Secretas de Jotto del Oponente"
+
+#: lib/app_web/live/pages/player_live.ex:850
+#: lib/app_web/live/pages/player_live.ex:981
+#, elixir-autogen, elixir-format
+msgid "Opponent's Test Word"
+msgstr "Palabra de Prueba del Oponente"
+
+#: lib/app_web/live/pages/player_live.ex:316
+#: lib/app_web/live/pages/player_live.ex:357
+#: lib/app_web/live/pages/player_live.ex:656
+#: lib/app_web/live/pages/player_live.ex:697
+#: lib/app_web/live/pages/practice_live.ex:155
+#: lib/app_web/live/pages/practice_live.ex:187
+#, elixir-autogen, elixir-format
+msgid "Play Again"
+msgstr "Jugar de Nuevo"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:120
+#, elixir-autogen, elixir-format
+msgid "Return Tomorrow."
+msgstr "Vuelve Mañana"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:223
+#: lib/app_web/live/pages/player_live.ex:208
+#: lib/app_web/live/pages/player_live.ex:548
+#: lib/app_web/live/pages/player_live.ex:773
+#: lib/app_web/live/pages/player_live.ex:849
+#: lib/app_web/live/pages/player_live.ex:903
+#: lib/app_web/live/pages/player_live.ex:980
+#: lib/app_web/live/pages/practice_live.ex:201
+#, elixir-autogen, elixir-format
+msgid "Score"
+msgstr "Puntuación"
+
+#: lib/app_web/live/pages/player_live.ex:1351
+#, elixir-autogen, elixir-format
+msgid "Scores"
+msgstr "Puntuaciónes"
+
+#: lib/app_web/live/pages/player_live.ex:262
+#: lib/app_web/live/pages/player_live.ex:601
+#, elixir-autogen, elixir-format
+msgid "Secret Word"
+msgstr "Palabra Secreta"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:172
+#, elixir-autogen, elixir-format
+msgid "Secret word: "
+msgstr "Palabra secreta: "
+
+#: lib/app_web/live/pages/player_live.ex:126
+#: lib/app_web/live/pages/player_live.ex:462
+#, elixir-autogen, elixir-format
+msgid "Settings cannot be changed mid-game."
+msgstr "Los ajustes no se pueden cambiar durante la partida."
+
+#: lib/app_web/live/pages/player_live.ex:43
+#, elixir-autogen, elixir-format
+msgid "Share the link or room name with your opponent to start the game."
+msgstr "Comparte el enlace o el nombre de la sala con tu oponente para empezar la partida."
+
+#: lib/app_web/live/pages/player_live.ex:228
+#: lib/app_web/live/pages/player_live.ex:567
+#, elixir-autogen, elixir-format
+msgid "Start Game"
+msgstr "Empezar Partida"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:224
+#: lib/app_web/live/pages/practice_live.ex:202
+#, elixir-autogen, elixir-format
+msgid "Test Word"
+msgstr "Palabra de Prueba"
+
+#: lib/app_web/live/pages/player_live.ex:40
+#, elixir-autogen, elixir-format
+msgid "Waiting for Opponent..."
+msgstr "Esperando al Oponente..."
+
+#: lib/app_web/live/pages/player_live.ex:1348
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr "Tú"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:194
+#: lib/app_web/live/pages/player_live.ex:333
+#: lib/app_web/live/pages/player_live.ex:673
+#: lib/app_web/live/pages/practice_live.ex:167
+#, elixir-autogen, elixir-format
+msgid "You Lost"
+msgstr "Perdiste"
+
+#: lib/app_web/live/pages/player_live.ex:297
+#: lib/app_web/live/pages/player_live.ex:637
+#, elixir-autogen, elixir-format
+msgid "You guessed the secret word and got to the target score first!"
+msgstr "¡Adivinaste la palabra secreta y alcanzaste el puntaje objetivo primero!"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:169
+#: lib/app_web/live/pages/player_live.ex:299
+#: lib/app_web/live/pages/player_live.ex:639
+#: lib/app_web/live/pages/practice_live.ex:140
+#, elixir-autogen, elixir-format
+msgid "You guessed the secret word!"
+msgstr "¡Adivinaste la palabra secreta!"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:197
+#: lib/app_web/live/pages/player_live.ex:340
+#: lib/app_web/live/pages/player_live.ex:680
+#: lib/app_web/live/pages/practice_live.ex:170
+#, elixir-autogen, elixir-format
+msgid "You ran out of guesses :("
+msgstr "Te quedaste sin intentos :("
+
+#: lib/app_web/live/pages/player_live.ex:338
+#: lib/app_web/live/pages/player_live.ex:678
+#, elixir-autogen, elixir-format
+msgid "You ran out of guesses and your opponent got to the target score first :("
+msgstr "Te quedaste sin intentos y tu oponente alcanzó el puntaje objetivo primero :("
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:165
+#: lib/app_web/live/pages/player_live.ex:292
+#: lib/app_web/live/pages/player_live.ex:632
+#: lib/app_web/live/pages/practice_live.ex:136
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "¡Ganaste!"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:308
+#, elixir-autogen, elixir-format
+msgid "You've already lost today's game. Come back tomorrow!"
+msgstr "Ya perdiste el juego de hoy. ¡Vuelve mañana!"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:304
+#, elixir-autogen, elixir-format
+msgid "You've already won today's game. Come back tomorrow!"
+msgstr "Ya ganaste el juego de hoy. ¡Vuelve mañana!"
+
+#: lib/app_web/live/pages/player_live.ex:384
+#: lib/app_web/live/pages/player_live.ex:724
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Your Guesses"
+msgstr "Su mensaje"
+
+#: lib/app_web/live/pages/player_live.ex:839
+#: lib/app_web/live/pages/player_live.ex:970
+#, elixir-autogen, elixir-format
+msgid "Your Secret Jotto Word"
+msgstr "Tu Palabra Secreata de Jotto"
+
+#: lib/app_web/live/pages/player_live.ex:268
+#: lib/app_web/live/pages/player_live.ex:607
+#, elixir-autogen, elixir-format
+msgid "Your Secret Word"
+msgstr "Tu Palabra Secreta"
+
+#: lib/app_web/live/pages/player_live.ex:774
+#: lib/app_web/live/pages/player_live.ex:904
+#, elixir-autogen, elixir-format
+msgid "Your Test Word"
+msgstr "Tu Palabra de Prueba"
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:175
+#: lib/app_web/live/pages/daily_jotto_live.ex:202
+#: lib/app_web/live/pages/player_live.ex:303
+#: lib/app_web/live/pages/player_live.ex:344
+#: lib/app_web/live/pages/player_live.ex:643
+#: lib/app_web/live/pages/player_live.ex:684
+#: lib/app_web/live/pages/practice_live.ex:143
+#: lib/app_web/live/pages/practice_live.ex:175
+#, elixir-autogen, elixir-format
+msgid "Your score: "
+msgstr "Tu puntuación: "
+
+#: lib/app_web/live/pages/daily_jotto_live.ex:199
+#: lib/app_web/live/pages/practice_live.ex:172
+#, elixir-autogen, elixir-format, fuzzy
+msgid "The secret word was: "
+msgstr "La palabra secreta era: "
+
+#: lib/app_web/live/pages/practice_live.ex:52
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Practice Mode"
+msgstr "Modo Práctica"
+
+#: lib/app_web/live/pages/player_live.ex:768
+#: lib/app_web/live/pages/player_live.ex:898
+#, elixir-autogen, elixir-format
+msgid "Enter letters"
+msgstr "Escribir letras"
+
+#: lib/app_web/controllers/user_session_controller.ex:18
+#, elixir-autogen, elixir-format
+msgid "Welcome back!"
+msgstr "¡Bienvenido de nuevo!"
+
+#: lib/app_web/live/pages/home_live.ex:150
+#: lib/app_web/live/pages/player_live.ex:184
+#: lib/app_web/live/pages/player_live.ex:522
+#, elixir-autogen, elixir-format
+msgid "A round ends when the first player guesses their opponent's secret word."
+msgstr "Una ronda termina cuando el primer jugador adivina la palabra secreta de su oponente."
+
+#: lib/app_web/live/pages/home_live.ex:158
+#: lib/app_web/live/pages/player_live.ex:190
+#: lib/app_web/live/pages/player_live.ex:530
+#, elixir-autogen, elixir-format
+msgid "Continue playing rounds until someone reaches the target score. The target score can be changed in settings between rounds."
+msgstr "Continúen jugando rondas hasta que alguien alcance el puntaje objetivo. El puntaje objetivo se puede cambiar en la configuración entre rondas."
+
+#: lib/app_web/live/pages/home_live.ex:136
+#: lib/app_web/live/pages/player_live.ex:170
+#: lib/app_web/live/pages/player_live.ex:508
+#, elixir-autogen, elixir-format
+msgid "Each player selects a 5-letter word."
+msgstr "Cada jugador selecciona una palabra de 5 letras."
+
+#: lib/app_web/live/pages/home_live.ex:148
+#: lib/app_web/live/pages/player_live.ex:182
+#: lib/app_web/live/pages/player_live.ex:520
+#, elixir-autogen, elixir-format
+msgid "Guess the word."
+msgstr "Adivina la palabra."
+
+#: lib/app_web/live/pages/home_live.ex:156
+#: lib/app_web/live/pages/player_live.ex:188
+#: lib/app_web/live/pages/player_live.ex:528
+#, elixir-autogen, elixir-format
+msgid "Play to the target score."
+msgstr "Jugar hasta el puntaje objetivo."
+
+#: lib/app_web/live/pages/home_live.ex:142
+#: lib/app_web/live/pages/player_live.ex:176
+#: lib/app_web/live/pages/player_live.ex:514
+#, elixir-autogen, elixir-format
+msgid "Players will alternate making guesses,receiving feedback on the jots for each guess."
+msgstr "Los jugadores se turnarán para hacer intentos, recibiendo retroalimentación sobre los jots en cada intento."
+
+#: lib/app_web/live/pages/home_live.ex:140
+#: lib/app_web/live/pages/player_live.ex:174
+#: lib/app_web/live/pages/player_live.ex:512
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Take turns guessing."
+msgstr "Túrnense para adivinar."
+
+#: lib/app_web/live/pages/home_live.ex:39
+#: lib/app_web/live/pages/home_live.ex:118
+#, elixir-autogen, elixir-format
+msgid "Solo Player"
+msgstr "Un Jugador"
+
+#: lib/app_web/live/pages/home_live.ex:40
+#: lib/app_web/live/pages/home_live.ex:119
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Two Player"
+msgstr "Dos Jugadores"

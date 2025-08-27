@@ -1,0 +1,108 @@
+<div class="mb-2 flex flex-col md:flex-row md:justify-between items-center space-y-1 md:space-y-0">
+  <h1 class="text-4xl font-extrabold text-gray-900 md:text-5xl lg:text-6xl dark:text-gray-100">
+    Kate Douglass
+  </h1>
+  <span class="flex flex-row space-x-10">
+    <a href="/" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+      Home
+    </a>
+    <a href="courses" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+      Courses
+    </a>
+    <a href="planets" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+      Planets
+    </a>
+  </span>
+</div>
+<div class="text-gray-900 dark:text-gray-100">
+  <div>
+    <div class="grid grid-cols-2">
+      <div class="flex flex-row">
+        <img
+          src={~p"/images/me.jpg"}
+          alt="Headshot of Kate Douglass with a bar scene in the background."
+          class="hidden md:block w-32 md:w-[192px] md:h-[424px] lg:w-[256px] lg:h-[554px]"
+        />
+        <div class="flex flex-col space-y-10 mx-4">
+          <h2>About Me</h2>
+          <p>
+            My name is Kate Douglass and I am a Computer Sceince & Engineering Major graduating from Bucknell in 2025. At Bucknell, I am president of the Association for Computing and Machinery - Women, a captain of the women's club basketball team, and a member of the women's club soccer team.
+          </p>
+          <p>
+            Outside of Bucknell, one of my passions is raising Seeing Eye puppies. My family and I are currently raising our 8th and 9th puppy. This has been one of the most reqarding organizations I have been apart of since I joined over 8 years ago.
+          </p>
+        </div>
+      </div>
+      <div class="ml-4 bg-sky-500/50 border-2 border-sky-500 rounded-md outline-2 drop-shadow-lg">
+        <h2 class="ml-2 text-2xl font-bold text-gray-900 md:text-3xl lg:text-4xl">
+          Best Restaurant Deals:
+        </h2>
+        <ul class="list-disc ml-8 space-y-1">
+          <li>Applebee's Half-Priced Apps</li>
+          <li>Buffalo Wild Wings BOGO wings Tuesdays and Thursdays</li>
+          <li>Texas Roadhouse's Rolls</li>
+          <li>Sushihanna's Miso Soup</li>
+          <li>Wendy's 4 for 4</li>
+          <li>McDonald's Dollar Menu</li>
+        </ul>
+
+        <.badge color="default">Default</.badge>
+        <.badge color="dark">dark</.badge>
+        <.badge color="red">red</.badge>
+        <.badge color="green" large>green</.badge>
+        <.badge color="yellow">yellow</.badge>
+        <.badge color="indigo">indigo</.badge>
+        <.badge color="purple" large>purple</.badge>
+        <.badge color="pink">pink</.badge>
+      </div>
+      <.button
+        type="button"
+        data-modal-target="confirm-modal"
+        data-modal-toggle="confirm-modal"
+        class="btn btn-primary"
+        phx-click={JS.exec("data-open", to: "#confirm-modal")}
+      >
+        Toggle Modal
+      </.button>
+
+      <.modalold id="confirm-modal" backdrop="static" placement="top-center" show={false}>
+        <.modal_header id="confirm-modal" title="Title" />
+        <div class="p-4 md:p-5 space-y-4">
+          <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
+            This is a modal. It can be used to display information or to confirm actions.
+          </p>
+          <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
+            It can also be used to display forms or other content. You can customize the content of the modal by passing in different parameters.
+          </p>
+        </div>
+        <div class="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
+          <button
+            type="button"
+            class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            phx-click={JS.exec("data-close", to: "#confirm-modal")}
+          >
+            Confirm
+          </button>
+          <button
+            type="button"
+            class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+            phx-click={JS.exec("data-close", to: "#confirm-modal")}
+          >
+            Deny
+          </button>
+        </div>
+      </.modalold>
+
+      <%!-- <.modal
+        heading="My Modal"
+        p1text="This is paragraph 1 of my modal."
+        p2text="This is paragraph 2 of my modal"
+        b1text="Button 1"
+        b2text="Button 2"
+        backdrop="static"
+      >
+        Toggle Modal
+      </.modal> --%>
+    </div>
+  </div>
+</div>

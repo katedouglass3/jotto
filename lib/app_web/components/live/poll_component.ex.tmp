@@ -1,0 +1,88 @@
+defmodule AppWeb.Components.Live.PollComponent do
+  use AppWeb, :live_component
+
+  def render(assigns) do
+    ~H"""
+    <div>
+      <div class="flex flex-row items-center justify-center" style="margin-top: 10px;">
+        <h2 class="text-xl text-gray-900 dark:text-gray-100 text-center">
+          {gettext("Total Votes:")} {@total_votes}
+        </h2>
+        <.button
+          class="ml-10 mt-3"
+          phx-click="toggle_results"
+          phx-target={@myself}
+          disabled={@total_votes == 0}
+        >
+          {if @show_results, do: gettext("Hide"), else: gettext("Show")} {gettext("Results")}
+        </.button>
+      </div>
+      <div class="mt-8 p-4 items-center justify-center mx-auto max-w-2xl">
+        <%= if @show_results do %>
+          <ul class="space-y-4">
+            <%= for {image_path, votes} <- @results do %>
+              <li class="flex items-center gap-4">
+                <img src={image_path} class="w-16 h-16 object-cover rounded" />
+                <div class="flex-1">
+                  <div class="flex justify-between mb-1">
+                    <span class="text-gray-900 dark:text-gray-100">{votes} {gettext("votes")}</span>
+                    <span class="text-gray-900 dark:text-gray-100">
+                      {calculate_percentage(votes, @total_votes)}%
+                    </span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-blue-600 h-2.5 rounded-full"
+                      style={"width: #{calculate_percentage(votes, @total_votes)}%"}
+                    >
+                    </div>
+                  </div>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+    </div>
+    """
+  end
+
+  # Initialize default assigns
+  def mount(socket) do
+    {:ok, socket}
+  end
+
+  def update(%{image_voted: image_path}, socket) do
+    results = Map.update(socket.assigns.results, image_path, 1, &(&1 + 1))
+    total_votes = socket.assigns.total_votes + 1
+
+    {:ok, assign(socket, results: results, total_votes: total_votes)}
+  end
+
+  def update(assigns, socket) do
+    socket =
+      socket
+      |> assign_new(:total_votes, fn -> 0 end)
+      |> assign_new(:show_results, fn -> false end)
+      |> assign_new(:results, fn -> initialize_results(assigns.images) end)
+      |> assign(assigns)
+
+    {:ok, socket}
+  end
+
+  def handle_event("toggle_results", _, socket) do
+    {:noreply, assign(socket, show_results: !socket.assigns.show_results)}
+  end
+
+  def handle_info({:image_voted, image_path}, socket) do
+    results = Map.update(socket.assigns.results, image_path, 1, &(&1 + 1))
+    {:noreply, assign(socket, results: results, total_votes: socket.assigns.total_votes + 1)}
+  end
+
+  defp initialize_results(images) do
+    Enum.reduce(images, %{}, fn image, acc -> Map.put(acc, image, 0) end)
+  end
+
+  defp calculate_percentage(_votes, 0), do: 0
+  defp calculate_percentage(votes, total), do: round(votes / total * 100)
+end

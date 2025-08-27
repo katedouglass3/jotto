@@ -1,0 +1,143 @@
+defmodule App.Planets do
+  @moduledoc """
+  A context to retrieve data of our solar system using ETS.
+  """
+
+  # Fetches all planets from ETS
+  def list_planets do
+    :ets.tab2list(:planets)
+    |> Enum.map(fn {_id, planet} -> planet end)
+  end
+
+  def list_planets(:sorted_by_name) do
+    list_planets() |> Enum.sort_by(& &1.name)
+  end
+
+  def list_planets(:sorted_by_name_desc) do
+    list_planets() |> Enum.sort_by(& &1.name, :desc)
+  end
+
+  def list_planets(:sorted_by_mass) do
+    list_planets() |> Enum.sort_by(& &1.mass)
+  end
+
+  def list_planets(:sorted_by_mass_desc) do
+    list_planets() |> Enum.sort_by(& &1.mass, :desc)
+  end
+
+  def list_planets(:sorted_by_moons) do
+    list_planets() |> Enum.sort_by(& &1.moons)
+  end
+
+  def list_planets(:sorted_by_moons_desc) do
+    list_planets() |> Enum.sort_by(& &1.moons, :desc)
+  end
+
+  def list_planets(:sorted_by_temperature) do
+    list_planets() |> Enum.sort_by(& &1.mean_temperature)
+  end
+
+  def list_planets(:sorted_by_temperature_desc) do
+    list_planets() |> Enum.sort_by(& &1.mean_temperature, :desc)
+  end
+
+  # Gets a planet by ID
+  def get_planet(id) do
+    case :ets.lookup(:planets, id) do
+      [{^id, planet}] -> planet
+      _ -> nil
+    end
+  end
+
+  # Returns a random planet
+  def get_random_planet do
+    list_planets() |> Enum.random()
+  end
+
+  # Case-insensitive name search
+  def search_planets(query) do
+    q = String.downcase(query)
+
+    list_planets()
+    |> Enum.filter(fn p ->
+      String.contains?(String.downcase(p.name), q)
+    end)
+  end
+end
+
+# defmodule App.Planets do
+#   @moduledoc """
+#   A context to retrieve data of our solar system.
+#   """
+#   import Ecto.Query, warn: false
+
+#   alias App.Repo
+#   alias App.Planets.Planet
+
+#   # def create_planet(attrs) do
+#   #   %Planet{}
+#   #   |> Planet.changeset(attrs)
+#   #   |> Repo.insert()
+#   # end
+
+#   def list_planets, do: Repo.all(Planet)
+
+#   def list_planets(:sorted_by_name) do
+#     from(p in Planet, order_by: p.name)
+#     |> Repo.all()
+#   end
+
+#   def list_planets(:sorted_by_name_desc) do
+#     from(p in Planet, order_by: [desc: p.name])
+#     |> Repo.all()
+#   end
+
+#   def list_planets(:sorted_by_distance) do
+#     from(p in Planet, order_by: p.distance)
+#     |> Repo.all()
+#   end
+
+#   def list_planets(:sorted_by_distance_desc) do
+#     from(p in Planet, order_by: [desc: p.distance])
+#     |> Repo.all()
+#   end
+
+#   def list_planets(:sorted_by_orbital_period) do
+#     from(p in Planet, order_by: p.orbital_period)
+#     |> Repo.all()
+#   end
+
+#   def list_planets(:sorted_by_orbital_period_desc) do
+#     from(p in Planet, order_by: [desc: p.orbital_period])
+#     |> Repo.all()
+#   end
+
+#   # gets a planet by it's id.
+#   def get_planet(planet_id) do
+#     Repo.get(Planet, planet_id)
+#   end
+
+#   # gets a planet struct randomly.
+#   def get_random_planet do
+#     case Repo.all(Planet) do
+#       [] -> nil
+#       planets -> Enum.random(planets)
+#     end
+#   end
+
+#   # def update_planet(%Planet{} = planet, attrs) do
+#   #   planet
+#   #   |> Planet.changeset(attrs)
+#   #   |> Repo.update()
+#   # end
+
+#   # # deletes a planet struct
+#   # def delete_planet(%Planet{} = planet) do
+#   #   Repo.delete(planet)
+#   # end
+
+#   def search_planets(query) do
+#     from(p in Planet, where: ilike(p.name, ^"%#{query}%"))
+#     |> Repo.all()
+#   end
+# end

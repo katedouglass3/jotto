@@ -1,0 +1,218 @@
+defmodule AppWeb.ChartsLive do
+  use AppWeb, :live_view
+
+  @impl true
+  def render(assigns) do
+    ~H"""
+    <div class="flex justify-center my-4">
+      <h2 class="text-2xl font-semibold text-center text-gray-900 dark:text-gray-200"><%= @question %></h2>
+    </div>
+
+    <div class="flex justify-center">
+      <div class="max-w-md w-full">
+        <canvas id="my-chart" phx-hook="Chart" data-config={Jason.encode!(@config)}></canvas>
+      </div>
+    </div>
+
+    <div class="text-center mt-6">
+      <.button phx-click="random-question">Random Question</.button>
+    </div>
+
+    <div class="flex justify-center items-center m-6">
+      <div class="w-full">
+      <canvas id="steam-deals-chart" phx-hook="Chart" data-config={Jason.encode!(steam_deals_chart_data())}></canvas>
+      </div>
+    </div>
+    """
+  end
+
+
+  @impl true
+  def mount(_params, _session, socket) do
+    {question, config} = random_chart_config()
+    {:ok, assign(socket, question: question, config: config)}
+  end
+
+  @impl true
+  def handle_event("random-question", _params, socket) do
+    {question, config} = random_chart_config()
+    {:noreply, assign(socket, question: question, config: config)}
+  end
+
+  defp random_chart_config do
+    questions_data()
+    |> Enum.random()
+  end
+
+  defp questions_data do
+    [
+      {
+        "What is your favorite fruit?",
+        %{
+          type: "pie",
+          data: %{
+            labels: [
+              "Banana",
+              "Orange",
+              "Kiwi",
+              "Apples",
+              "Cherries",
+              "Strawberries",
+              "Watermelon",
+              "Other"
+            ],
+            datasets: [
+              %{
+                data: [3, 1, 0, 0, 0, 9, 4, 5],
+                backgroundColor: [
+                  # Banana
+                  "#FFE135",
+                  # Orange
+                  "#FFA500",
+                  # Kiwi
+                  "#8EE53F",
+                  # Apples
+                  "#FF0800",
+                  # Cherries
+                  "#DE3163",
+                  # Strawberries
+                  "#FC5A8D",
+                  # Watermelon
+                  "#7FC8A9",
+                  # Other
+                  "#808080"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "What is your favorite Season?",
+        %{
+          type: "pie",
+          data: %{
+            labels: ["Spring", "Summer", "Fall", "Winter"],
+            datasets: [
+              %{
+                data: [6, 4, 10, 2],
+                backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "What color are your eyes?",
+        %{
+          type: "pie",
+          data: %{
+            labels: ["Brown", "Blue", "Green", "Hazel", "Other"],
+            datasets: [
+              %{
+                data: [8, 6, 2, 5, 1],
+                backgroundColor: ["#a52a2a", "#4682b4", "#98fb98", "#daa520", "#808080"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Are you a morning person?",
+        %{
+          type: "pie",
+          data: %{
+            labels: ["Yes", "No"],
+            datasets: [
+              %{
+                data: [9, 13],
+                backgroundColor: ["#36A2EB", "#FF6384"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "What is your favorite pet?",
+        %{
+          type: "pie",
+          data: %{
+            labels: ["Dog", "Cat", "Bird", "Fish", "Other"],
+            datasets: [
+              %{
+                data: [13, 4, 3, 2, 0],
+                backgroundColor: [
+                  # Dog
+                  "#FF9F40",
+                  # Cat
+                  "#FF6384",
+                  # Bird
+                  "#36A2EB",
+                  # Fish
+                  "#4BC0C0",
+                  # Other
+                  "#9966FF"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  end
+
+  defp fetch_steam_deals do
+    url = "https://www.cheapshark.com/api/1.0/games?title=lego"
+    case HTTPoison.get(url) do
+      {:ok, %HTTPoison.Response{status_code: 200, body: body}} ->
+        body
+        |> Jason.decode!()
+        |> Enum.filter(fn game -> Map.has_key?(game, "internalName") and Map.has_key?(game, "cheapest") end)
+        |> Enum.map(fn game ->
+          %{
+            title: game["internalName"],
+            price: String.to_float(game["cheapest"] || "0")
+          }
+        end)
+
+      {:error, _reason} ->
+        []
+    end
+  end
+
+  defp steam_deals_chart_data do
+    games = fetch_steam_deals()
+
+    %{
+      type: "scatter",
+      data: %{
+      datasets: [
+        %{
+        label: "Price vs Game",
+        data: Enum.map(games, fn game -> %{x: game.title, y: game.price} end),
+        backgroundColor: "#36A2EB"
+        }
+      ]
+      },
+      options: %{
+      scales: %{
+        x: %{
+        type: "category",
+        labels: Enum.map(games, & &1.title),
+        title: %{
+          display: true,
+          text: "Game Titles"
+        }
+        },
+        y: %{
+        type: "linear",
+        title: %{
+          display: true,
+          text: "Price (USD)"
+        }
+        }
+      }
+      }
+    }
+  end
+end

@@ -1,0 +1,60 @@
+defmodule AppWeb.Components.UI.Jumbotron do
+  use Phoenix.Component
+
+  @doc """
+  Renders a button.
+
+  ## Examples
+
+      <.button>Send!</.button>
+      <.button phx-click="go" class="ml-2">Send!</.button>
+  """
+
+  # attr :color, :string,
+  #   default: "default",
+  #   values: ~w(default green red yellow purple)
+
+  attr :buttontxt, :string, default: nil
+  attr :buttonsrc, :string, default: nil
+  attr :text, :string, default: nil
+  attr :title, :string, default: nil
+  attr :src, :string, default: nil
+
+  attr :class, :string, default: nil
+  attr :image, :string, default: "https://flowbite.s3.amazonaws.com/docs/jumbotron/conference.jpg"
+  attr :alt, :string, default: nil
+  attr :rest, :global, include: ~w(disabled form name value)
+
+  slot :inner_block, required: true
+
+  def jumbotron(assigns) do
+    ~H"""
+    <section
+    style={"background-image: url('#{@image}');"}
+    class={"bg-center bg-no-repeat bg-gray-700 bg-blend-multiply"}>
+      <div class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
+        <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-white md:text-5xl lg:text-6xl">
+          {@title}
+        </h1>
+        <p class="mb-8 text-lg font-normal text-gray-300 lg:text-xl sm:px-16 lg:px-48">
+          {@text}
+        </p>
+        <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0">
+          <%!-- <a href="#" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
+                Get started
+                <svg class="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                </svg>
+            </a> --%>
+          <a
+            href={@buttonsrc}
+            class="inline-flex justify-center hover:text-gray-900 items-center py-3 px-5 sm:ms-4 text-base font-medium text-center text-white rounded-lg border border-white hover:bg-gray-100 focus:ring-4 focus:ring-gray-400"
+          >
+            {@buttontxt}
+          </a>
+        </div>
+      </div>
+    </section>
+    """
+  end
+end

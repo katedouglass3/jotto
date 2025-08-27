@@ -1,0 +1,46 @@
+<.header>
+  Listing Pages
+  <:actions>
+    <.link patch={~p"/topics/#{@slug}/pages/new"}>
+      <.button>New Page</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.table
+  id="pages"
+  rows={@streams.pages}
+  row_click={fn {_id, page} -> JS.navigate(~p"/topics/#{@slug}/pages/#{page}") end}
+>
+  <:col :let={{_id, page}} label="Content">{page.content}</:col>
+  <:action :let={{_id, page}}>
+    <div class="sr-only">
+      <.link navigate={~p"/topics/#{@slug}/pages/#{page}"}>Show</.link>
+    </div>
+    <.link patch={~p"/topics/#{@slug}/pages/#{page}/edit"}>Edit</.link>
+  </:action>
+  <:action :let={{id, page}}>
+    <.link
+      phx-click={JS.push("delete", value: %{id: page.id}) |> hide("##{id}")}
+      data-confirm="Are you sure?"
+    >
+      Delete
+    </.link>
+  </:action>
+</.table>
+
+<.modal
+  :if={@live_action in [:new, :edit]}
+  id="page-modal"
+  show
+  on_cancel={JS.patch(~p"/topics/#{@slug}/pages")}
+>
+  <.live_component
+    module={AppWeb.PageLive.FormComponent}
+    id={@page.id || :new}
+    title={@page_title}
+    action={@live_action}
+    page={@page}
+    patch={~p"/topics/#{@slug}/pages"}
+  />
+</.modal>

@@ -1,0 +1,107 @@
+defmodule App.Items.Item do
+  use Ecto.Schema
+  import Ecto.Changeset
+  import Bitwise
+
+  schema "items" do
+    field :name, :string
+    field :attributes, App.Items.AttributesType
+
+    # Define virtual fields for 8 boolean attributes
+    Enum.each(1..8, &field(String.to_atom("attr#{&1}"), :boolean, default: false, virtual: true))
+
+    timestamps(type: :utc_datetime)
+  end
+
+  @required ~w(name)a
+  @optional ~w(attr1 attr2 attr3 attr4 attr5 attr6 attr7 attr8)a
+
+  def changeset(item, attrs) do
+    item
+    |> cast(attrs, @required ++ @optional)
+    |> validate_required(@required)
+    |> prepare_changes(fn changeset ->
+      attrs =
+        1..8
+        |> Enum.map(fn i -> {i - 1, get_field(changeset, String.to_atom("attr#{i}"), false)} end)
+        |> Enum.reduce(0, fn {index, value}, acc ->
+          if value, do: acc ||| 1 <<< index, else: acc
+        end)
+
+      put_change(changeset, :attributes, attrs)
+      # attrs =
+      #   1..8
+      #   |> Enum.map(fn i -> {i - 1, get_field(changeset, String.to_atom("attr#{i}"), false)} end)
+      #   |> Enum.reduce(0, fn {index, value}, acc ->
+      #     if value, do: acc ||| 1 <<< index, else: acc
+      #   end)
+      # put_change(changeset, :attributes, attrs)
+    end)  # Store virtual fields in attributes before saving
+  end
+end
+
+# defmodule App.Items.Item do
+#   use Ecto.Schema
+#   import Ecto.Changeset
+
+#   schema "items" do
+#     field :name, :string
+#     field :attributes, App.Items.AttributesType
+
+#     Enum.each(1..8, &field(String.to_atom("attr#{&1}"), :boolean, default: false, virtual: true))
+
+#     timestamps(type: :utc_datetime)
+#   end
+
+#   @required ~w(name)a
+#   @optional ~w(attr1 attr2 attr3 attr4 attr5 attr6 attr7 attr8)a
+
+#   def changeset(item, attrs) do
+#     item
+#     |> cast(attrs, @required ++ @optional)
+#     # Call a new function to set virtual fields
+#     |> prepare_virtual_fields(attrs)
+#     |> validate_required(@required)
+#     |> prepare_changes(fn changeset ->
+      # attrs = changeset.changes
+
+      # binary_string =
+      #   1..8
+      #   |> Enum.map(fn i -> Map.get(attrs, String.to_atom("attr#{i}"), false) end)
+      #   |> Enum.map(&if(&1, do: "1", else: "0"))
+      #   |> Enum.reverse()
+      #   |> Enum.join("")
+
+      # attributes_value = String.to_integer(binary_string, 2)
+      # IO.puts("attributes_value: #{attributes_value}")
+      # put_change(changeset, :attributes, attributes_value)
+#     end)
+#   end
+
+#   defp prepare_virtual_fields(changeset, attrs) do
+#     case get_field(changeset, :attributes) do
+#       nil ->
+#         case attrs do
+#           nil -> changeset
+#           # If no attribute, no virtual field is required
+#           _ -> changeset
+#         end
+
+#       attributes when is_integer(attributes) ->
+#         binary_string = Integer.to_string(attributes, 2) |> String.pad_leading(8, "0")
+
+#         attrs_map =
+#           binary_string
+#           |> String.graphemes()
+#           |> Enum.reverse()
+#           |> Enum.with_index(1)
+#           |> Enum.into(%{}, fn {bit, index} -> {String.to_atom("attr#{index}"), bit == "1"} end)
+
+#         changeset
+#         |> change(attrs_map)
+
+#       _ ->
+#         changeset
+#     end
+#   end
+# end

@@ -1,0 +1,154 @@
+defmodule App.Minesweeper do
+  use Ecto.Schema
+
+  @primary_key false
+  embedded_schema do
+    field :id, :string
+    field :mine_map, {:array, :boolean}
+    field :open_map, {:array, :boolean}
+    field :flag_map, {:array, :boolean}
+    field :last_opened, :integer
+    field :finished, :boolean
+    field :game_status, :string, default: nil
+    field :remaining_mines, :integer, default: 10
+  end
+
+  def build_game do
+    %__MODULE__{
+      id: UUID.uuid4(),
+      mine_map: create_random_mines(),
+      open_map: List.duplicate(false, 81),
+      flag_map: List.duplicate(false, 81),
+      last_opened: nil,
+      finished: false
+    }
+  end
+
+  def open_cell(game, index) do
+    cond do
+      game.finished ->
+        # If the game is already finished, do nothing
+        game
+
+      # If it's a mine
+      Enum.at(game.mine_map, index) == true ->
+        game
+        |> reveal_all_mines()
+        # Reveal all cells and mark as finished
+        |> Map.put(:finished, true)
+        |> Map.put(:game_status, "lost")
+
+      Enum.at(game.flag_map, index) == true ->
+        # Do nothing if flagged
+        game
+
+      true ->
+        new_game = %{game | open_map: List.replace_at(game.open_map, index, true)}
+
+        reveal_adjacent(new_game, index)
+        # check if the player won after this move
+        |> check_for_win()
+    end
+  end
+
+  def flag_cell(game, index) do
+    new_flag_map = List.replace_at(game.flag_map, index, true)
+    updated_remaining_mines = remaining_mines(game) - 1
+    %{game | flag_map: new_flag_map, remaining_mines: updated_remaining_mines}
+  end
+
+  def unflag_cell(game, index) do
+    IO.puts("Unflagging cell #{index}")
+    new_flag_map = List.replace_at(game.flag_map, index, false)
+    updated_remaining_mines = remaining_mines(game) + 1
+    %{game | flag_map: new_flag_map, remaining_mines: updated_remaining_mines}
+  end
+
+  def reveal_adjacent(game, index) do
+    neighbors = get_neighbors(index)
+
+    updated_game = %{game | open_map: List.replace_at(game.open_map, index, true)}
+
+    if adjacent_count(updated_game, index) == 0 do
+      Enum.reduce(neighbors, updated_game, fn neighbor, acc_game ->
+        if !Enum.at(acc_game.open_map, neighbor) do
+          reveal_adjacent(acc_game, neighbor)
+        else
+          acc_game
+        end
+      end)
+    else
+      updated_game
+    end
+  end
+
+  def adjacent_count(game, index) do
+    neighbors = get_neighbors(index)
+
+    Enum.count(neighbors, fn neighbor ->
+      # Check if the neighbor is a mine
+      Enum.at(game.mine_map, neighbor) == true
+    end)
+  end
+
+  def remaining_mines(game) do
+    total_mines = Enum.count(game.mine_map, fn cell -> cell == true end)
+    flags_placed = Enum.count(game.flag_map, fn flag -> flag == true end)
+    total_mines - flags_placed
+  end
+
+  defp get_neighbors(index) do
+    row = div(index, 9)
+    col = rem(index, 9)
+
+    potential_neighbors = [
+      {row - 1, col - 1},
+      {row - 1, col},
+      {row - 1, col + 1},
+      {row, col - 1},
+      {row, col + 1},
+      {row + 1, col - 1},
+      {row + 1, col},
+      {row + 1, col + 1}
+    ]
+
+    Enum.filter(potential_neighbors, fn {r, c} ->
+      r >= 0 and r < 9 and c >= 0 and c < 9
+    end)
+    |> Enum.map(fn {r, c} -> r * 9 + c end)
+  end
+
+  defp create_random_mines do
+    List.duplicate(true, 10)
+    |> Kernel.++(List.duplicate(false, 71))
+    |> Enum.shuffle()
+  end
+
+  defp reveal_all_mines(game) do
+    new_open_map =
+      Enum.with_index(game.mine_map)
+      |> Enum.map(fn {mine, idx} ->
+        open = Enum.at(game.open_map, idx)
+        flag = Enum.at(game.flag_map, idx)
+
+        cond do
+          open -> true
+          flag -> false
+          mine -> true
+          true -> false
+        end
+      end)
+
+    %{game | open_map: new_open_map}
+  end
+
+  defp check_for_win(game) do
+    if Enum.zip(game.mine_map, game.open_map)
+       |> Enum.all?(fn {mine, open} -> mine or open end) do
+      updated_game = %{game | finished: true, game_status: "won"}
+      updated_game
+    else
+      game
+    end
+  end
+end

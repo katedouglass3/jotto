@@ -1,0 +1,155 @@
+defmodule AppWeb.PlanetsControllerTest do
+  use AppWeb.ConnCase
+  alias App.{Repo, Planets}
+  alias App.Planets.Planet
+
+  # setup do
+  #   :ok = Ecto.Adapters.SQL.Sandbox.checkout(App.Repo)
+
+  #   planets = [
+  #     %{name: "Mercury", distance: 0.39, orbital_period: 0.24},
+  #     %{name: "Venus", distance: 0.72, orbital_period: 0.61},
+  #     %{name: "Earth", distance: 1.0, orbital_period: 1.0},
+  #     %{name: "Mars", distance: 1.52, orbital_period: 1.88},
+  #     %{name: "Jupiter", distance: 5.02, orbital_period: 11.86},
+  #     %{name: "Saturn", distance: 9.54, orbital_period: 29.46},
+  #     %{name: "Uranus", distance: 19.18, orbital_period: 84.01},
+  #     %{name: "Neptune", distance: 30.06, orbital_period: 164.8}
+  #   ]
+
+  #   inserted_planets =
+  #     Enum.map(planets, fn attrs ->
+  #       {:ok, planet} = Planets.create_planet(attrs)
+  #       planet
+  #     end)
+
+  #   %{planets: inserted_planets}
+  # end
+
+  # test "GET /planets", %{conn: conn, planets: planets} do
+  #   uranus = Enum.find(planets, &(&1.name == "Uranus"))
+  #   earth = Enum.find(planets, &(&1.name == "Earth"))
+
+  #   conn = get(conn, ~p"/planets")
+  #   assert html_response(conn, 200) =~ "Planets"
+  #   assert html_response(conn, 200) =~ "Earth"
+  #   assert html_response(conn, 200) =~ "#{earth.id}"
+  #   assert html_response(conn, 200) =~ "Uranus"
+  #   assert html_response(conn, 200) =~ "#{uranus.id}"
+  # end
+
+  # test "GET /planets/:id", %{conn: conn, planets: planets} do
+  #   earth = Enum.find(planets, &(&1.name == "Earth"))
+
+  #   conn = get(conn, ~p"/planets/#{earth.id}")
+  #   assert html_response(conn, 200) =~ "Planets"
+  #   assert html_response(conn, 200) =~ "Earth"
+  #   assert html_response(conn, 200) =~ "#{earth.id}"
+  # end
+
+  # test "GET /planets/:id (Uranus)", %{conn: conn, planets: planets} do
+  #   uranus = Enum.find(planets, &(&1.name == "Uranus"))
+
+  #   conn = get(conn, ~p"/planets/#{uranus.id}")
+  #   assert html_response(conn, 200) =~ "Planets"
+  #   assert html_response(conn, 200) =~ "Uranus"
+  #   assert html_response(conn, 200) =~ "#{uranus.id}"
+  # end
+
+  # test "testing /planets/random", %{conn: conn} do
+  #   :rand.seed(:exsss, {100, 101, 102})
+
+  #   conn = get(conn, ~p"/planets/random")
+  #   assert html_response(conn, 200) =~ "Saturn"
+
+  #   conn = get(conn, ~p"/planets/random")
+  #   assert html_response(conn, 200) =~ "Earth"
+  # end
+
+  # test "GET /planets/0", %{conn: conn} do
+  #   conn = get(conn, ~p"/planets/0")
+  #   refute html_response(conn, 200) =~ "Planets"
+  #   refute html_response(conn, 200) =~ "Earth"
+  #   assert html_response(conn, 200) =~ "404"
+  #   assert html_response(conn, 200) =~ "Page Not Found"
+  # end
+end
+# defmodule AppWeb.PlanetsControllerTest do
+#   use AppWeb.ConnCase
+#   alias App.{Repo, Planets}
+#   alias App.Planets.Planet
+
+#   setup do
+#     [
+#       %{id: 1, name: "Mercury", distance: 0.39, orbital_period: 0.24},
+#       %{id: 2, name: "Venus", distance: 0.72, orbital_period: 0.61},
+#       %{id: 3, name: "Earth", distance: 1.0, orbital_period: 1.0},
+#       %{id: 4, name: "Mars", distance: 1.52, orbital_period: 1.88},
+#       %{id: 5, name: "Jupiter", distance: 5.02, orbital_period: 11.86},
+#       %{id: 6, name: "Saturn", distance: 9.54, orbital_period: 29.46},
+#       %{id: 7, name: "Uranus", distance: 19.18, orbital_period: 84.01},
+#       %{id: 8, name: "Neptune", distance: 30.06, orbital_period: 164.8}
+#     ] |> Enum.each(& App.Planets.create_planet(&1))
+
+#     # Enum.each(planets, fn attrs -> {:ok, _} = Planets.create_planet(attrs) end)
+
+#     # on_exit(fn ->
+#     #   Repo.transaction(fn ->
+#     #     Repo.all(Planet) |> Enum.each(&Planets.delete_planet/1)
+#     #   end)
+#     # end)
+
+#     # :ok
+#   end
+
+#   test "GET /planets", %{conn: conn} do
+#     conn = get(conn, ~p"/planets")
+#     assert html_response(conn, 200) =~ "Planets"
+#     assert html_response(conn, 200) =~ "Earth"
+#     assert html_response(conn, 200) =~ "3"
+#     assert html_response(conn, 200) =~ "Uranusp"
+#     assert html_response(conn, 200) =~ "7"
+#   end
+
+#   test "GET /planets/23", %{conn: conn} do
+#     conn = get(conn, ~p"/planets/48")
+#     assert html_response(conn, 200) =~ "Planets"
+#     refute html_response(conn, 200) =~ "Earth"
+#     assert html_response(conn, 200) =~ "Uranus"
+#     assert html_response(conn, 200) =~ "7"
+#     assert html_response(conn, 200) =~ "19.18"
+#     assert html_response(conn, 200) =~ "84.01"
+#   end
+
+#   test "GET /planets/3", %{conn: conn} do
+#     conn = get(conn, ~p"/planets/20")
+#     assert html_response(conn, 200) =~ "Planets"
+#     assert html_response(conn, 200) =~ "Earth"
+#     assert html_response(conn, 200) =~ "3"
+#     assert html_response(conn, 200) =~ "1.0"
+#     refute html_response(conn, 200) =~ "Uranus"
+#   end
+
+#   test "testing /planets/random", %{conn: conn} do
+#     # Set a seed so we always get the same "random" numbers when testing
+#     :rand.seed(:exsss, {100, 101, 102})
+
+#     conn = get(conn, ~p"/planets/random")
+#     # assert for a specific planet in your output (the one determined by seed)
+#     assert html_response(conn, 200) =~ "Saturn"
+
+#     # call conn = get(...) again
+#     conn = get(conn, ~p"/planets/random")
+#     # assert for a different planet in your output
+#     assert html_response(conn, 200) =~ "Earth"
+#   end
+
+#   test "GET /planets/0", %{conn: conn} do
+#     conn = get(conn, ~p"/planets/0")
+#     refute html_response(conn, 200) =~ "Planets"
+#     refute html_response(conn, 200) =~ "Earth"
+#     assert html_response(conn, 200) =~ "404"
+#     assert html_response(conn, 200) =~ "Page Not Found"
+#   end
+
+# end

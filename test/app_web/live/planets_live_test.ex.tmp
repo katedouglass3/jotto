@@ -1,0 +1,57 @@
+# defmodule AppWeb.Live.PlanetsLiveTest do
+#   use AppWeb.ConnCase
+#   import Phoenix.LiveViewTest
+
+#   alias App.Planets
+
+#   setup do
+#     {:ok, planets: Planets.list_planets()}
+#   end
+
+#   test "mount assigns initial values", %{conn: conn} do
+#     {:ok, view, _html} = live(conn, "/planets")
+
+#     assert view |> element("input[name=query]") |> has_value?("")
+#     assert view |> element("th[phx-click=sort_by_id]") |> has_text?("ID")
+#     assert view |> element("th[phx-click=sort_by_name]") |> has_text?("Planet Name")
+#     assert view |> element("th[phx-click=sort_by_distance]") |> has_text?("Distance")
+#     assert view |> element("th[phx-click=sort_by_orbital_period]") |> has_text?("Orbital Period")
+#   end
+
+#   test "sort by name", %{conn: conn} do
+#     {:ok, view, _html} = live(conn, "/planets")
+
+#     view |> element("th[phx-click=sort_by_name]") |> render_click()
+#     assert view |> element("th[phx-click=sort_by_name]") |> has_text?("Planet Name▲")
+
+#     view |> element("th[phx-click=sort_by_name]") |> render_click()
+#     assert view |> element("th[phx-click=sort_by_name]") |> has_text?("Planet Name▼")
+#   end
+
+#   test "sort by distance", %{conn: conn} do
+#     {:ok, view, _html} = live(conn, "/planets")
+
+#     view |> element("th[phx-click=sort_by_distance]") |> render_click()
+#     assert view |> element("th[phx-click=sort_by_distance]") |> has_text?("Distance▲")
+
+#     view |> element("th[phx-click=sort_by_distance]") |> render_click()
+#     assert view |> element("th[phx-click=sort_by_distance]") |> has_text?("Distance▼")
+#   end
+
+#   test "sort by orbital period", %{conn: conn} do
+#     {:ok, view, _html} = live(conn, "/planets")
+
+#     view |> element("th[phx-click=sort_by_orbital_period]") |> render_click()
+#     assert view |> element("th[phx-click=sort_by_orbital_period]") |> has_text?("Orbital Period▲")
+
+#     view |> element("th[phx-click=sort_by_orbital_period]") |> render_click()
+#     assert view |> element("th[phx-click=sort_by_orbital_period]") |> has_text?("Orbital Period▼")
+#   end
+
+#   test "search planets", %{conn: conn} do
+#     {:ok, view, _html} = live(conn, "/planets")
+
+#     view |> element("input[name=query]") |> render_change(%{"query" => "Earth"})
+#     assert view |> element("td", "Earth") |> has_text?("Earth")
+#   end
+# end

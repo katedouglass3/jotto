@@ -1,0 +1,275 @@
+defmodule AppWeb.PageLive.FormComponent do
+  use AppWeb, :live_component
+
+  alias App.Content
+
+  @impl true
+  def render(assigns) do
+    ~H"""
+    <div>
+      <.header>
+        {@title}
+        <:subtitle>Use this form to manage page records in your database.</:subtitle>
+      </.header>
+
+      <.simple_form
+        for={@form}
+        id="page-form"
+        phx-target={@myself}
+        phx-change="validate"
+        phx-submit="save"
+      >
+        <.input
+          field={@form[:topic_id]}
+          type="select"
+          label="Topic"
+          options={Enum.map(@topics, &{&1.title, &1.id})}
+        />
+
+        <.input field={@form[:content]} type="text" label="Content" class="mb-4" />
+        <%!-- <.input type="select" field={@form[:tag_id]} options={@tag_options} /> --%>
+
+        <.inputs_for :let={ef} field={@form[:page_tags]}>
+          <%!-- <input type="hidden" name="page[page_tags_drop][]" value={ef.index} /> --%>
+
+          <.input type="hidden" field={ef[:page_id]} value={@page.id} />
+          <.input type="select" field={ef[:tag_id]} options={@tag_options} label="Tags" />
+
+          <button
+            type="button"
+            name="page[page_tags_drop][]"
+            value={ef.index}
+            phx-click={JS.dispatch("change")}
+          >
+            <.icon name="hero-x-mark" class="w-6 h-6 relative top-2" />
+          </button>
+        </.inputs_for>
+
+        <%!-- <input type="hidden" name="page[page_tags_drop][]" /> --%>
+        <div>
+          <button
+            :if={@action == :edit}
+            type="button"
+            name="page[page_tags_sort][]"
+            value="new"
+            phx-click={JS.dispatch("change")}
+          >
+            Add Tag
+          </button>
+        </div>
+
+        <:actions>
+          <.button type="submit" color="alternative" phx-disable-with="Saving...">Save Page</.button>
+        </:actions>
+      </.simple_form>
+    </div>
+    """
+  end
+
+  @impl true
+  def update(%{page: page} = assigns, socket) do
+    topics = Content.list_topics()
+
+    {:ok,
+     socket
+     |> assign(assigns)
+     |> assign(:tag_options, Content.list_tag_options())
+     |> assign_new(:form, fn ->
+       to_form(Content.change_page(page))
+     end)
+     |> assign(:topics, topics)}
+  end
+
+  @impl true
+  def handle_event("validate", %{"page" => page_params}, socket) do
+    IO.inspect(page_params, label: "Page Parameters")
+    changeset = Content.change_page(socket.assigns.page, page_params)
+    {:noreply, assign(socket, form: to_form(changeset, action: :validate))}
+  end
+
+  def handle_event("save", %{"page" => page_params}, socket) do
+    save_page(socket, socket.assigns.action, page_params)
+  end
+
+  defp save_page(socket, :edit, page_params) do
+    case Content.update_page(socket.assigns.page, page_params) do
+      {:ok, page} ->
+        notify_parent({:saved, page})
+
+        {:noreply,
+         socket
+         |> put_flash(:info, "Page updated successfully")
+         |> push_patch(to: socket.assigns.patch)}
+
+      {:error, %Ecto.Changeset{} = changeset} ->
+        {:noreply, assign(socket, form: to_form(changeset))}
+    end
+  end
+
+  defp save_page(socket, :new, page_params) do
+    case Content.create_page(page_params) do
+      {:ok, page} ->
+        notify_parent({:saved, page})
+
+        {:noreply,
+         socket
+         |> put_flash(:info, "Page created successfully")
+         |> push_patch(to: socket.assigns.patch)}
+
+      {:error, %Ecto.Changeset{} = changeset} ->
+        {:noreply, assign(socket, form: to_form(changeset))}
+    end
+  end
+
+  defp notify_parent(msg), do: send(self(), {__MODULE__, msg})
+end
+
+# defmodule AppWeb.PageLive.FormComponent do
+#   use AppWeb, :live_component
+
+#   alias App.Content
+#   alias App.Repo
+
+#   @impl true
+#   def mount(socket) do
+#     topics = Content.list_topics()
+#     topic_options = Enum.map(topics, fn topic -> {topic.title, topic.id} end)
+#     tags = Content.list_tags()
+#     tag_options = Enum.map(tags, &{&1.name, &1.id})
+#     IO.inspect(tag_options)
+#     {:ok, assign(socket, topic_options: topic_options, tag_options: tag_options)}
+#   end
+
+# @impl true
+# def render(assigns) do
+#   ~H"""
+#   <div>
+#     <.header>
+#       {@title}
+#       <:subtitle>Use this form to manage page records in your database.</:subtitle>
+#     </.header>
+
+#     <.simple_form
+#       for={@form}
+#       id="page-form"
+#       phx-target={@myself}
+#       phx-change="validate"
+#       phx-submit="save"
+#     >
+#       <.input type="select" field={@form[:topic_id]} options={@topic_options} label="Topic" />
+#       <.inputs_for :let={tag_form} field={@form[:page_tags]}>
+#         <input type="hidden" name="page[page_tags_sort][]" value={tag_form.index} />
+
+#         <.input type="hidden" field={tag_form[:page_id]} value={@page.id} />
+#         <.input type="select" field={tag_form[:tag_id]} options={@tag_options} />
+
+#         <button
+#           type="button"
+#           name="page[page_tags_drop][]"
+#           value={tag_form.index}
+#           phx-click="drop_tag"
+#         >
+#           <.icon name="hero-x-mark" class="w-6 h-6 relative top-2" />
+#         </button>
+#       </.inputs_for>
+
+#       <input type="hidden" name="page[page_tags_drop][]" />
+
+#       <button
+#         :if={@action == :edit}
+#         type="button"
+#         name="page[page_tags_sort][]"
+#         value="new"
+#         phx-click="add_tag"
+#       >
+#         Add Tag
+#       </button>
+#       <.input field={@form[:content]} type="text" label="Content" />
+#       <:actions>
+#         <.button type="submit" phx-disable-with="Saving...">Save Page</.button>
+#       </:actions>
+#     </.simple_form>
+#   </div>
+#   """
+# end
+
+#   @impl true
+#   def update(%{page: page} = assigns, socket) do
+#     page = preload_page_tags(page)
+
+#     {:ok,
+#      socket
+#      |> assign(assigns)
+#      |> assign(:page, page) # Ensure the preloaded page is assigned
+#      |> assign_new(:form, fn ->
+#        to_form(Content.change_page(page))
+#      end)}
+#   end
+
+#   @impl true
+#   def handle_event("validate", %{"page" => page_params}, socket) do
+#     changeset = Content.change_page(socket.assigns.page, page_params)
+#     {:noreply, assign(socket, form: to_form(changeset, action: :validate))}
+#   end
+
+#   def handle_event("save", %{"page" => page_params}, socket) do
+#     save_page(socket, socket.assigns.action, page_params)
+#   end
+
+#   def handle_event("add_tag", _, socket) do
+#     page = socket.assigns.page
+#     new_page_tag = %{page_id: page.id}
+
+#     page_tags = socket.assigns.page.page_tags ++ [new_page_tag]
+
+#     {:noreply,
+#      socket
+#      |> assign(:page, %{socket.assigns.page | page_tags: page_tags})
+#      |> assign(:form, to_form(Content.change_page(%{socket.assigns.page | page_tags: page_tags})))}
+#   end
+
+#   def handle_event("drop_tag", %{"value" => index}, socket) do
+#     page_tags = Enum.reject(socket.assigns.page.page_tags, fn tag -> tag.index == String.to_integer(index) end)
+
+#     {:noreply,
+#      socket
+#      |> assign(:page, %{socket.assigns.page | page_tags: page_tags})
+#      |> assign(:form, to_form(Content.change_page(%{socket.assigns.page | page_tags: page_tags})))}
+#   end
+
+#   defp save_page(socket, :edit, page_params) do
+#     case Content.update_page(socket.assigns.page, page_params) do
+#       {:ok, page} ->
+#         notify_parent({:saved, page})
+
+#         {:noreply,
+#          socket
+#          |> put_flash(:info, "Page updated successfully")
+#          |> push_patch(to: socket.assigns.patch)}
+
+#       {:error, %Ecto.Changeset{} = changeset} ->
+#         {:noreply, assign(socket, form: to_form(changeset))}
+#     end
+#   end
+
+#   defp save_page(socket, :new, page_params) do
+#     case Content.create_page(page_params) do
+#       {:ok, page} ->
+#         notify_parent({:saved, page})
+
+#         {:noreply,
+#          socket
+#          |> put_flash(:info, "Page created successfully")
+#          |> push_patch(to: socket.assigns.patch)}
+
+#       {:error, %Ecto.Changeset{} = changeset} ->
+#         {:noreply, assign(socket, form: to_form(changeset))}
+#     end
+#   end
+
+# defp preload_page_tags(page) do
+#   Repo.preload(page, :page_tags)
+# end
+
+#   defp notify_parent(msg), do: send(self(), {__MODULE__, msg})
+# end

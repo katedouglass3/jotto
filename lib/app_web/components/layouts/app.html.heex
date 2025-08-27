@@ -1,0 +1,9 @@
+<.navbar locale={@locale} />
+<main>
+  <div class="mx-auto">
+    <.flash_group flash={@flash} />
+    {@inner_content}
+  </div>
+</main>
+
+<.footer message_changeset={@message_changeset} />
